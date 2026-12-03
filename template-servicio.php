@@ -1,5 +1,6 @@
 <?php /* Template Name: Plantilla Servicio */ ?>
 <?php get_header(); ?>
+<?php $therapyflex_service_editorial = therapyflex_get_service_editorial(); ?>
 
 
     <div class="site-blocks-cover overlay" style="background-image: url(<?php echo get_template_directory_uri(); ?>/assets/images/hero_bg_3.jpg);" >
@@ -16,7 +17,7 @@
                     <div class="wrapper-slider">
                         <div
                             class="title-banner mb-4">
-                            <h1><?php the_title(); ?></h1>
+                            <h1><?php if ($therapyflex_service_editorial) : echo esc_html($therapyflex_service_editorial['heading']); else : the_title(); endif; ?></h1>
                         </div>
                     </div>
                 </div>
@@ -29,7 +30,7 @@
       </div>
     </div>  
     
-    <main id="contenido-principal" class="container mt-4">
+    <main id="contenido-principal" class="container mt-4<?php echo is_page('descarga-muscular') ? ' service-descarga' : ''; ?>">
       <!-- Breadcrumb -->
       <nav class="breadcrumb mb-4">
         <a class="mr-2" href="<?php echo home_url(); ?>">Inicio &gt;</a>
@@ -41,7 +42,10 @@
       <div class="row align-items-center">
         <!-- Izquierda: texto -->
         <div class="col-md-6">
-          <h2> <?php the_title(); ?></h2>
+          <h2><?php if ($therapyflex_service_editorial) : echo esc_html($therapyflex_service_editorial['intro_heading']); else : the_title(); endif; ?></h2>
+          <?php if ($therapyflex_service_editorial) : ?>
+            <p class="service-editorial-lead"><?php echo esc_html($therapyflex_service_editorial['lead']); ?></p>
+          <?php endif; ?>
           <div class="contenido-servicio">
             <?php the_content(); ?>
           </div>
@@ -60,12 +64,18 @@
         </div>
       </div>
 
+      <?php if (is_page('descarga-muscular')) : ?>
+        <?php get_template_part('template-parts/descarga-muscular-informacion'); ?>
+      <?php elseif (is_page(array('fisioterapia-deportiva', 'terapia-fisica-y-rehabilitacion'))) : ?>
+        <?php get_template_part('template-parts/servicio-orientacion'); ?>
+      <?php endif; ?>
+
       <!-- Información adicional -->
-      <section class="container mt-5">
+      <section class="container mt-5 service-booking">
         <div class="row">
           <!-- Lista de dolencias -->
           <div class="col-md-6 mb-4">
-            <h3>Terapia Rehabilitación</h3>
+            <h3>Información sobre dolencias relacionadas</h3>
 
             <div class="menu-tratamientos mt-4">
               <?php
@@ -103,10 +113,10 @@
                     </ul>
                     <?php wp_reset_postdata(); ?>
                   <?php else : ?>
-                    <p>No se encontraron dolencias para este tipo de servicio.</p>
+                    <p>Cuéntanos el motivo de tu consulta para orientarte sobre el servicio.</p>
                   <?php endif;
                 } else {
-                  echo '<p>Este servicio se personaliza segun la evaluacion inicial y los objetivos de recuperacion de cada paciente.</p>';
+                  echo '<p>La atención se orienta según la evaluación inicial. Consulta qué servicio corresponde a tu solicitud.</p>';
                 }
               ?>
             </div>
@@ -120,7 +130,8 @@
           <!-- Formulario de cita -->
           <div class="col-md-6">
             <!-- <h2>Haga una cita</h2> -->
-            <h3 class="title-bar-primary">Haga una cita</h3>
+            <h3 class="title-bar-primary">Solicita tu cita</h3>
+            <p>Completa tus datos para que el equipo confirme la disponibilidad. El envío de esta solicitud no reserva un horario automáticamente.</p>
             <?php if (isset($_GET['cita']) && 'ok' === $_GET['cita']) : ?>
               <div class="alert alert-success" role="status">
                 Gracias. Recibimos tu solicitud de cita y nos comunicaremos contigo para confirmar la disponibilidad.
@@ -216,7 +227,7 @@
                 <textarea class="form-control" id="comentario_cita" name="comentario" rows="3" placeholder="Escriba su comentario"></textarea>
               </div>
 
-              <button class="btn btn-primary btn-block" type="submit">HACER UNA CITA</button>
+              <button class="btn btn-primary btn-block" type="submit">ENVIAR SOLICITUD DE CITA</button>
             </form>
           </div>
         </div>

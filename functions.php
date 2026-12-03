@@ -1,5 +1,7 @@
 <?php 
 
+require_once __DIR__ . '/inc/service-editorial.php';
+
 // ===============================
 // EXTRACTO EN PÁGINAS
 // ===============================
@@ -47,7 +49,7 @@ add_action('init', 'therapyflex_disable_low_value_head_assets');
 // ===============================
 function therapyflex_document_title($title) {
     if (is_front_page() || is_home()) {
-        return 'Therapy Flex | Terapia Física y Rehabilitación en Comas';
+        return 'Fisioterapia y Rehabilitación en Comas | Therapy Flex';
     }
 
     if (is_page('servicios')) {
@@ -75,7 +77,7 @@ function therapyflex_document_title($title) {
 add_filter('pre_get_document_title', 'therapyflex_document_title');
 
 function therapyflex_get_default_description() {
-    return 'Therapy Flex es un centro de terapia física y rehabilitación en El Alamo, Comas. Atención en fisioterapia, rehabilitación física, descarga muscular y terapia a domicilio.';
+    return 'Centro de fisioterapia en Comas, Urb. El Álamo. Terapia física, rehabilitación y fisioterapia deportiva. Solicita una evaluación en Therapy Flex.';
 }
 
 function therapyflex_clean_meta_text($text, $limit = 155) {
@@ -118,6 +120,11 @@ function therapyflex_get_seo_description() {
     }
 
     if (is_page_template('template-servicio.php')) {
+        $editorial = therapyflex_get_service_editorial();
+        if ($editorial) {
+            return $editorial['description'];
+        }
+
         $title = single_post_title('', false);
         $excerpt = get_the_excerpt();
 

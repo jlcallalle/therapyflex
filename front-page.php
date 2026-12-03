@@ -16,17 +16,17 @@
                     <div class="wrapper-slider">
                         <div
                             class="title-banner mb-4">
-                            <h1>Terapia Física y Rehabilitación en Comas</h1>
+                            <h1>Fisioterapia y Rehabilitación en Comas</h1>
                         </div>
                         <p class="texto-banner mt-3">
-                          En Therapy Flex nos enfocamos en tu bienestar, contamos con profesionales capacitados que te acompañarán paso a paso en tu recuperación física.
+                          En Therapy Flex te atendemos en Urb. El Álamo, Comas. Consulta por terapia física, rehabilitación o fisioterapia deportiva y coordina una evaluación según tu motivo de consulta.
                         </p>
                         <div class="box-btn-slider mt-4">
                             <a class="btn btn-primary btn-pill"
                               href="https://wa.me/51920830776?text=Hola%20👋%20Vengo%20de%20la%20web%20de%20Therapy%20Flex%20y%20deseo%20agendar%20una%20cita%20de%20terapia%20física"
                               onclick="fbq('trackCustom', 'WhatsAppClick', {ubicacion: 'banner_principal'});"
                               role="button">
-                                <span><span class="icon-whatsapp"></span> AGENDA TU CITA</span>
+                                <span><span class="icon-whatsapp"></span> SOLICITAR EVALUACIÓN</span>
                             </a>
                         </div>
                         
@@ -112,7 +112,7 @@
             <div class="col-lg-8">
               <span class="section-kicker">Servicios</span>
               <h2 class="section-title">Tratamientos de fisioterapia en Comas</h2>
-              <p class="section-description">Atencion personalizada para aliviar dolor, recuperar movilidad y acompanarte durante tu rehabilitacion.</p>
+              <p class="section-description">Conoce nuestras opciones de terapia física, fisioterapia deportiva, pediátrica, geriátrica y descarga muscular. Consúltanos qué servicio corresponde a tu solicitud.</p>
             </div>
           </div>
           <div class="row services-grid">
@@ -136,7 +136,8 @@
                       <a href="<?php echo esc_url(get_permalink($page->ID)); ?>"><?php echo esc_html($page->post_title); ?></a>
                     </h3>
                     <div class="block-service-1-excerpt">
-                      <p><?php echo esc_html(wp_trim_words($page->post_excerpt ?: $page->post_content, 20)); ?></p>
+                      <?php $service_editorial_card = therapyflex_get_service_editorial($page->ID); ?>
+                      <p><?php echo esc_html($service_editorial_card ? $service_editorial_card['summary'] : wp_trim_words(wp_strip_all_tags(strip_shortcodes($page->post_excerpt ?: $page->post_content)), 20)); ?></p>
                     </div>
                     <!-- <p>
                       <a href="<?php // echo get_permalink($page->ID); ?>" class="btn btn-outline-primary btn-sm btn-pill">Ir al servicio</a>
@@ -150,6 +151,51 @@
         </div>
       </div>
     <?php endif; ?>
+
+    <section class="site-section home-centro" aria-labelledby="centro-comas-titulo">
+      <div class="container">
+        <div class="home-centro__layout">
+          <div class="home-centro__content">
+            <span class="home-centro__eyebrow">THERAPY FLEX · COMAS</span>
+            <h2 id="centro-comas-titulo">Tu centro de rehabilitación <span>en Comas</span></h2>
+            <p class="home-centro__intro">Encuentra la atención que buscas: terapia física y rehabilitación, fisioterapia para tu actividad deportiva o descarga muscular. Consulta al equipo para orientar tu primera visita.</p>
+            <div class="home-centro__services" aria-label="Explora nuestros servicios">
+              <a href="<?php echo esc_url(home_url('/servicios/terapia-fisica-y-rehabilitacion/')); ?>">
+                <span class="home-centro__service-icon icon-accessibility" aria-hidden="true"></span>
+                <span>Terapia física y rehabilitación</span>
+                <span class="icon-arrow-right" aria-hidden="true"></span>
+              </a>
+              <a href="<?php echo esc_url(home_url('/servicios/fisioterapia-deportiva/')); ?>">
+                <span class="home-centro__service-icon icon-accessibility" aria-hidden="true"></span>
+                <span>Fisioterapia deportiva</span>
+                <span class="icon-arrow-right" aria-hidden="true"></span>
+              </a>
+              <a href="<?php echo esc_url(home_url('/servicios/descarga-muscular/')); ?>">
+                <span class="home-centro__service-icon icon-heart" aria-hidden="true"></span>
+                <span>Descarga muscular en Comas</span>
+                <span class="icon-arrow-right" aria-hidden="true"></span>
+              </a>
+            </div>
+            <a class="home-centro__team" href="<?php echo esc_url(home_url('/nosotros/')); ?>">Conoce a la profesional de Therapy Flex <span class="icon-arrow-right" aria-hidden="true"></span></a>
+          </div>
+          <aside class="home-centro__location" aria-labelledby="centro-comas-ubicacion">
+            <div class="home-centro__location-top">
+              <span class="home-centro__pin icon-map-marker" aria-hidden="true"></span>
+              <span class="home-centro__location-label">TE ESPERAMOS EN</span>
+              <h3 id="centro-comas-ubicacion">El Álamo, Comas</h3>
+              <p>Tu próxima visita empieza aquí.</p>
+            </div>
+            <div class="home-centro__location-body">
+              <span class="home-centro__address-label">DIRECCIÓN</span>
+              <address>Urb. El Álamo, Mz. E2 Lt. 26<br>Calle 24, Comas <span class="home-centro__floor">Segundo piso</span></address>
+              <p class="home-centro__travel">¿Vienes de otra zona de Lima Norte? Consulta la ubicación y la disponibilidad antes de tu visita.</p>
+              <a class="home-centro__cta" href="<?php echo esc_url(home_url('/contacto/')); ?>">Cómo llegar y solicitar una cita <span class="icon-arrow-right" aria-hidden="true"></span></a>
+              <p class="home-centro__note">Confirmamos la disponibilidad al atender tu solicitud.</p>
+            </div>
+          </aside>
+          </div>
+      </div>
+    </section>
 
     <div id="opiniones" class="site-section section-clientes pb-7">
       <div class="container">
@@ -759,9 +805,9 @@
       <div class="container">
         <div class="row align-items-center justify-content-between">
           <div class="col-lg-7 mb-4 mb-lg-0">
-            <h2 class="mb-3 mt-0 text-white">¡Agenda tu consulta gratuita hoy mismo!</h2>
-            <p class="mb-0 text-white lead">Recibe atención personalizada desde tu primera visita.</p>
-            <p class="mb-0 text-white lead"> Comienza tu camino hacia una vida sin dolor.</p>
+            <h2 class="mb-3 mt-0 text-white">Da el primer paso: solicita tu evaluación</h2>
+            <p class="mb-0 text-white lead">Cuéntanos qué atención buscas y coordina tu visita en Comas.</p>
+            <p class="mb-0 text-white lead">Consulta la tarifa y la disponibilidad con nuestro equipo.</p>
           </div>
           <div class="col-lg-4">
             <p class="mb-0">

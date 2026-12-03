@@ -17,7 +17,7 @@
                     <div class="wrapper-slider">
                         <div
                             class="title-banner mb-4">
-                            <h1>Servicios</h1>
+                            <h1>Servicios de fisioterapia en Comas</h1>
                         </div>
                     </div>
                 </div>
@@ -33,6 +33,10 @@
 
     <div id="servicios-listado" class="site-section servicios-listado pb-7">
       <div class="container">
+        <div class="tf-editorial__heading">
+          <h2>Elige el servicio para tu consulta</h2>
+          <p>Conoce la atención de Therapy Flex en Urb. El Álamo: terapia física y rehabilitación, fisioterapia deportiva, pediátrica, geriátrica y descarga muscular. Si no sabes qué servicio solicitar, <a href="<?php echo esc_url(home_url('/contacto/')); ?>">consulta al equipo para coordinar una evaluación</a>.</p>
+        </div>
         <div class="servicios-listado__items">
             <?php
             // Obtener ID de la página actual (Servicios)
@@ -59,7 +63,8 @@
                     </h2>
                     <div class="servicio-resumen-card__excerpt">
                         <?php
-                        $excerpt = get_the_excerpt();
+                        $service_editorial_card = therapyflex_get_service_editorial(get_the_ID());
+                        $excerpt = $service_editorial_card ? $service_editorial_card['summary'] : get_the_excerpt();
 
                         if (empty($excerpt)) {
                             $excerpt = wp_trim_words(wp_strip_all_tags(get_the_content()), 38, '...');
@@ -99,9 +104,9 @@
       <div class="container">
         <div class="row align-items-center justify-content-between">
           <div class="col-lg-7 mb-4 mb-lg-0">
-            <h2 class="mb-3 mt-0 text-white">Hasta un 10% de descuento en tu primera sesión por aniversario.</h2>
-            <p class="mb-0 text-white lead">Recibe atención personalizada desde tu primera visita.</p>
-            <p class="mb-0 text-white lead"> Comienza tu camino hacia una vida sin dolor.</p>
+            <h2 class="mb-3 mt-0 text-white">¿Necesitas ayuda para elegir un servicio?</h2>
+            <p class="mb-0 text-white lead">Consulta al equipo y solicita una evaluación en nuestra sede de Comas.</p>
+            <p class="mb-0 text-white lead">Confirma la tarifa y la disponibilidad antes de tu visita.</p>
           </div>
           <div class="col-lg-4">
             <p class="mb-0"><a href="<?php echo esc_url(home_url('/contacto')); ?>" class="btn btn-outline-white text-white btn-md btn-pill px-5 font-weight-bold btn-block">Contáctanos</a></p>
