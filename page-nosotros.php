@@ -110,10 +110,8 @@
       <div class="nosotros-equipo__grid">
         <figure class="nosotros-equipo__card">
           <div class="nosotros-equipo__photo">
-            <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/equipo/equipo-01-hq-960.webp'); ?>"
-              srcset="<?php echo esc_url(get_template_directory_uri() . '/assets/images/equipo/equipo-01-hq-480.webp'); ?> 480w, <?php echo esc_url(get_template_directory_uri() . '/assets/images/equipo/equipo-01-hq-960.webp'); ?> 960w, <?php echo esc_url(get_template_directory_uri() . '/assets/images/equipo/equipo-01-hq-1440.webp'); ?> 1440w"
-              sizes="(min-width: 992px) 430px, (min-width: 768px) 330px, calc(100vw - 30px)"
-              alt="Lic. Lizeth Colan, integrante del equipo de Therapy Flex" width="960" height="1200" loading="lazy" decoding="async">
+            <img class="nosotros-equipo__portrait--lizeth" src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/equipo/lizeth_colan.jpg?ver=' . filemtime(get_template_directory() . '/assets/images/equipo/lizeth_colan.jpg')); ?>"
+              alt="Lic. Lizeth Colan, integrante del equipo de Therapy Flex" width="1600" height="2133" loading="lazy" decoding="async">
           </div>
           <figcaption class="nosotros-equipo__caption">
             <h3>Lic. Lizeth Colan</h3>
@@ -129,10 +127,8 @@
         </figure>
         <figure class="nosotros-equipo__card">
           <div class="nosotros-equipo__photo">
-            <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/equipo/equipo-02-hq-960.webp'); ?>"
-              srcset="<?php echo esc_url(get_template_directory_uri() . '/assets/images/equipo/equipo-02-hq-480.webp'); ?> 480w, <?php echo esc_url(get_template_directory_uri() . '/assets/images/equipo/equipo-02-hq-960.webp'); ?> 960w, <?php echo esc_url(get_template_directory_uri() . '/assets/images/equipo/equipo-02-hq-1440.webp'); ?> 1440w"
-              sizes="(min-width: 992px) 430px, (min-width: 768px) 330px, calc(100vw - 30px)"
-              alt="Lic. Liz Tananta, integrante del equipo de Therapy Flex, con una mancuerna" width="960" height="1200" loading="lazy" decoding="async">
+            <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/equipo/liz_tananta.jpg?ver=' . filemtime(get_template_directory() . '/assets/images/equipo/liz_tananta.jpg')); ?>"
+              alt="Lic. Liz Tananta, integrante del equipo de Therapy Flex, con una mancuerna" width="1600" height="2133" loading="lazy" decoding="async">
           </div>
           <figcaption class="nosotros-equipo__caption">
             <h3>Lic. Liz Tananta</h3>

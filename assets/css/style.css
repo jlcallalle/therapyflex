@@ -3175,6 +3175,11 @@ a {
   object-fit: cover;
 }
 
+.nosotros-equipo__photo .nosotros-equipo__portrait--lizeth {
+  transform: scale(1.2);
+  transform-origin: 50% 42%;
+}
+
 .nosotros-equipo__caption {
   display: flex;
   flex-direction: column;

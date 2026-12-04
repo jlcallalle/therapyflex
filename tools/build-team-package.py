@@ -4,9 +4,9 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 theme = Path(__file__).resolve().parents[1]
 root = theme.parents[2]
-files = ['page-nosotros.php', 'assets/css/style.css'] + [
-    f'assets/images/equipo/equipo-{person:02d}-hq-{size}.webp'
-    for person in (1, 2) for size in (480, 960, 1440)
+files = [
+    'page-nosotros.php', 'assets/css/style.css',
+    'assets/images/equipo/lizeth_colan.jpg', 'assets/images/equipo/liz_tananta.jpg',
 ]
 destination = root / 'despliegues/therapyflex-equipo-2026-12-03.zip'
 destination.parent.mkdir(exist_ok=True)
