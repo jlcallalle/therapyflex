@@ -67,7 +67,6 @@
               En <strong>Therapyflex</strong>, nos destacamos por un enfoque marcadamente humano, combinando la empat&iacute;a en el trato con un riguroso an&aacute;lisis cl&iacute;nico. Dise&ntilde;amos y brindamos planes de tratamiento personalizados estrictamente alineados a la <strong>evidencia cient&iacute;fica</strong> m&aacute;s actualizada.
             </p>
             <div class="nosotros-university">
-              <span>Formaci&oacute;n universitaria</span>
               <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/unw-logo.svg'); ?>" alt="Universidad Norbert Wiener" width="220" height="64" loading="lazy">
             </div>
           </div>
@@ -97,6 +96,56 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-section nosotros-equipo" aria-labelledby="nosotros-equipo-titulo">
+    <div class="container">
+      <div class="nosotros-equipo__heading">
+        <span class="section-kicker">Personas que te acompa&ntilde;an</span>
+        <h2 id="nosotros-equipo-titulo">Nuestro equipo</h2>
+        <p>Conoce a quienes forman parte de Therapy Flex en nuestra sede de Comas.</p>
+      </div>
+      <div class="nosotros-equipo__grid">
+        <figure class="nosotros-equipo__card">
+          <div class="nosotros-equipo__photo">
+            <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/equipo/equipo-01-hq-960.webp'); ?>"
+              srcset="<?php echo esc_url(get_template_directory_uri() . '/assets/images/equipo/equipo-01-hq-480.webp'); ?> 480w, <?php echo esc_url(get_template_directory_uri() . '/assets/images/equipo/equipo-01-hq-960.webp'); ?> 960w, <?php echo esc_url(get_template_directory_uri() . '/assets/images/equipo/equipo-01-hq-1440.webp'); ?> 1440w"
+              sizes="(min-width: 992px) 430px, (min-width: 768px) 330px, calc(100vw - 30px)"
+              alt="Lic. Lizeth Colan, integrante del equipo de Therapy Flex" width="960" height="1200" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="nosotros-equipo__caption">
+            <h3>Lic. Lizeth Colan</h3>
+            <p>Licenciada tecn&oacute;loga m&eacute;dica en la especialidad de Terapia F&iacute;sica y Rehabilitaci&oacute;n.</p>
+            <p><strong>Universidad Privada del Norte (UPN)</strong></p>
+            <ul class="nosotros-equipo__specialties">
+              <li>Especialista en Terapia Musculoesquel&eacute;tica.</li>
+              <li>Diplomado en Terapia Deportiva.</li>
+              <li>Curso Dynamic Tape.</li>
+              <li>Curso Vendaje Compresivo Flossing.</li>
+            </ul>
+          </figcaption>
+        </figure>
+        <figure class="nosotros-equipo__card">
+          <div class="nosotros-equipo__photo">
+            <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/equipo/equipo-02-hq-960.webp'); ?>"
+              srcset="<?php echo esc_url(get_template_directory_uri() . '/assets/images/equipo/equipo-02-hq-480.webp'); ?> 480w, <?php echo esc_url(get_template_directory_uri() . '/assets/images/equipo/equipo-02-hq-960.webp'); ?> 960w, <?php echo esc_url(get_template_directory_uri() . '/assets/images/equipo/equipo-02-hq-1440.webp'); ?> 1440w"
+              sizes="(min-width: 992px) 430px, (min-width: 768px) 330px, calc(100vw - 30px)"
+              alt="Lic. Liz Tananta, integrante del equipo de Therapy Flex, con una mancuerna" width="960" height="1200" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="nosotros-equipo__caption">
+            <h3>Lic. Liz Tananta</h3>
+            <p>Licenciada tecn&oacute;loga m&eacute;dica en la especialidad de Terapia F&iacute;sica y Rehabilitaci&oacute;n.</p>
+            <p><strong>Universidad Norbert Wiener</strong></p>
+            <span class="nosotros-equipo__credential">CTMP 25304</span>
+            <ul class="nosotros-equipo__specialties">
+              <li>Especialista en Terapia Musculoesquel&eacute;tica.</li>
+              <li>Especialista en Terapia Traumatol&oacute;gica.</li>
+              <li>Diplomado en Terapia Manual y Ortopedia por el Centro de Innovaci&oacute;n.</li>
+            </ul>
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
