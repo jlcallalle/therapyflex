@@ -3900,12 +3900,12 @@ textarea:focus-visible {
 }
 
 .home-hero {
-  background-image: url("../images/hero_bg_3.jpg");
+  background-image: url("../images/hero_bg_3.webp");
 }
 
 @media (max-width: 767.98px) {
   .home-hero {
-    background-image: url("../images/hero_bg_3-mobile.jpg");
+    background-image: url("../images/hero_bg_3-mobile.webp");
   }
 
   .servicios-listado__items {

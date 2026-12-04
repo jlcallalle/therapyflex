@@ -1,6 +1,7 @@
 <?php 
 
 require_once __DIR__ . '/inc/service-editorial.php';
+require_once __DIR__ . '/inc/performance.php';
 
 // ===============================
 // EXTRACTO EN PÁGINAS

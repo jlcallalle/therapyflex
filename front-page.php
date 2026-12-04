@@ -122,10 +122,7 @@
                   <a class="thumbnail-link d-block" href="<?php echo esc_url(get_permalink($page->ID)); ?>" aria-label="<?php echo esc_attr('Ver ' . $page->post_title); ?>">
                     <?php
                     if (has_post_thumbnail($page->ID)) {
-                      echo get_the_post_thumbnail($page->ID, 'medium', [
-                        'class' => 'img-fluid',
-                        'alt' => esc_attr($page->post_title . ' en Therapy Flex Comas'),
-                      ]);
+                      echo therapyflex_service_card_image($page->ID, '(min-width: 1200px) 350px, (min-width: 992px) 290px, (min-width: 768px) 330px, (min-width: 576px) 240px, calc(100vw - 30px)');
                     } else {
                       echo '<img src="' . esc_url(get_template_directory_uri() . '/assets/img/default.png') . '" class="img-fluid" width="550" height="450" alt="' . esc_attr($page->post_title) . '">';
                     }
@@ -783,7 +780,7 @@
             <iframe title="Mapa de Therapy Flex en Comas" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3903.7156287004145!2d-77.06509762313993!3d-11.92486773964676!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105d186e03e91c3%3A0xf7003b3439dd14a4!2sTherapy%20Flex!5e0!3m2!1ses-419!2spe!4v1753071847486!5m2!1ses-419!2spe" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
           <div class="col-12 col-md-4 mt-4">
-            <h5 class="font-weight-bold">Contáctanos...</h5>
+            <h2 class="h5 font-weight-bold">Contáctanos...</h2>
             <p><span class="icon icon-phone"></span> 920 830 776</p>
             <p><span class="icon icon-envelope"></span> contacto@therapyflex.pe</p>
             <p><span class="icon icon-map"></span> Av Trapiche, Mz E2 Lt 26, calle 24. Urb El Alamo</p>
@@ -801,7 +798,7 @@
       </div>
     </div>
 
-    <div class="block-cta-1 primary-overlay" style="background-image: url(<?php echo get_template_directory_uri(); ?>/assets/images/hero_bg_2.jpg);">
+    <div class="block-cta-1 primary-overlay" style="background-image: url(<?php echo get_template_directory_uri(); ?>/assets/images/hero_bg_2.webp);">
       <div class="container">
         <div class="row align-items-center justify-content-between">
           <div class="col-lg-7 mb-4 mb-lg-0">

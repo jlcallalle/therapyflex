@@ -1,269 +1,142 @@
-jQuery(document).ready(function($) {
+(function () {
+  'use strict';
 
-	"use strict";
+  var script = document.currentScript;
+  var base = script && script.getAttribute('data-assets');
+  var pending = {};
 
-	
-
-	var siteMenuClone = function() {
-
-		$('.js-clone-nav').each(function() {
-			var $this = $(this);
-			$this.clone().attr('class', 'site-nav-wrap').appendTo('.site-mobile-menu-body');
-		});
-
-
-		setTimeout(function() {
-			
-			var counter = 0;
-      $('.site-mobile-menu .has-children').each(function(){
-        var $this = $(this);
-        
-        $this.prepend('<span class="arrow-collapse collapsed">');
-
-        $this.find('.arrow-collapse').attr({
-          'data-toggle' : 'collapse',
-          'data-target' : '#collapseItem' + counter,
-        });
-
-        $this.find('> ul').attr({
-          'class' : 'collapse',
-          'id' : 'collapseItem' + counter,
-        });
-
-        counter++;
-
+  function load(name) {
+    if (!pending[name]) {
+      pending[name] = new Promise(function (resolve, reject) {
+        var element = document.createElement('script');
+        element.src = base + '/js/' + name;
+        element.onload = resolve;
+        element.onerror = reject;
+        document.head.appendChild(element);
       });
+    }
+    return pending[name];
+  }
 
-    }, 1000);
+  function stylesheet(name) {
+    var element = document.createElement('link');
+    element.rel = 'stylesheet';
+    element.href = base + '/css/' + name;
+    document.head.appendChild(element);
+  }
 
-		$('body').on('click', '.arrow-collapse', function(e) {
-      var $this = $(this);
-      if ( $this.closest('li').find('.collapse').hasClass('show') ) {
-        $this.removeClass('active');
-      } else {
-        $this.addClass('active');
-      }
-      e.preventDefault();  
-      
+  function start() {
+    var body = document.body;
+    var menu = document.querySelector('.site-mobile-menu');
+    var menuBody = document.querySelector('.site-mobile-menu-body');
+    var toggles = document.querySelectorAll('.js-menu-toggle');
+    function setMenu(open) {
+      body.classList.toggle('offcanvas-menu', open);
+      toggles.forEach(function (toggle) {
+        toggle.classList.toggle('active', open);
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+    }
+    if (menuBody && !menuBody.children.length) {
+      document.querySelectorAll('.js-clone-nav').forEach(function (original) {
+        var clone = original.cloneNode(true);
+        clone.className = 'site-nav-wrap';
+        // Cloned navigation must not introduce duplicate element IDs.
+        clone.removeAttribute('id');
+        clone.querySelectorAll('[id]').forEach(function (item) { item.removeAttribute('id'); });
+        menuBody.appendChild(clone);
+      });
+      menuBody.querySelectorAll('.has-children').forEach(function (item, index) {
+        var submenu = item.querySelector('ul');
+        if (!submenu) return;
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'arrow-collapse collapsed';
+        button.setAttribute('aria-label', 'Mostrar submenú');
+        button.setAttribute('aria-expanded', 'false');
+        submenu.id = 'tf-mobile-submenu-' + index;
+        submenu.classList.add('collapse');
+        button.setAttribute('aria-controls', submenu.id);
+        item.prepend(button);
+        button.addEventListener('click', function () {
+          var open = !submenu.classList.contains('show');
+          submenu.classList.toggle('show', open);
+          button.classList.toggle('active', open);
+          button.setAttribute('aria-expanded', String(open));
+        });
+      });
+    }
+    toggles.forEach(function (toggle) {
+      toggle.addEventListener('click', function (event) {
+        event.preventDefault();
+        setMenu(!body.classList.contains('offcanvas-menu'));
+      });
+    });
+    setMenu(false);
+    document.addEventListener('click', function (event) {
+      if (menu && !menu.contains(event.target) && !event.target.closest('.js-menu-toggle')) setMenu(false);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') setMenu(false);
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 1200) setMenu(false);
     });
 
-		$(window).resize(function() {
-			var $this = $(this),
-				w = $this.width();
+    // Legacy widgets load their dependencies only when their markup is present.
+    var carousel = document.querySelector('.owl-carousel-2, .slide-one-item');
+    var popup = document.querySelector('.image-popup, .popup-youtube, .popup-vimeo, .popup-gmaps');
+    var datepicker = document.querySelector('.datepicker');
+    var countdown = document.querySelector('#date-countdown');
+    var counter = document.querySelector('.section-counter');
+    var bootstrap = document.querySelector('[data-toggle]:not(.arrow-collapse)');
+    if (!base || !(carousel || popup || datepicker || countdown || counter || bootstrap)) return;
 
-			if ( w > 768 ) {
-				if ( $('body').hasClass('offcanvas-menu') ) {
-					$('body').removeClass('offcanvas-menu');
-				}
-			}
-		})
-
-		$('body').on('click', '.js-menu-toggle', function(e) {
-			var $this = $(this);
-			e.preventDefault();
-
-			if ( $('body').hasClass('offcanvas-menu') ) {
-				$('body').removeClass('offcanvas-menu');
-				$this.removeClass('active');
-				$this.attr('aria-expanded', 'false');
-			} else {
-				$('body').addClass('offcanvas-menu');
-				$this.addClass('active');
-				$this.attr('aria-expanded', 'true');
-			}
-		}) 
-
-		// click outisde offcanvas
-		$(document).mouseup(function(e) {
-	    var container = $(".site-mobile-menu");
-	    if (!container.is(e.target) && container.has(e.target).length === 0) {
-	      if ( $('body').hasClass('offcanvas-menu') ) {
-					$('body').removeClass('offcanvas-menu');
-					$('.js-menu-toggle').removeClass('active').attr('aria-expanded', 'false');
-				}
-	    }
-		});
-	}; 
-	siteMenuClone();
-
-
-	var sitePlusMinus = function() {
-		$('.js-btn-minus').on('click', function(e){
-			e.preventDefault();
-			if ( $(this).closest('.input-group').find('.form-control').val() != 0  ) {
-				$(this).closest('.input-group').find('.form-control').val(parseInt($(this).closest('.input-group').find('.form-control').val()) - 1);
-			} else {
-				$(this).closest('.input-group').find('.form-control').val(parseInt(0));
-			}
-		});
-		$('.js-btn-plus').on('click', function(e){
-			e.preventDefault();
-			$(this).closest('.input-group').find('.form-control').val(parseInt($(this).closest('.input-group').find('.form-control').val()) + 1);
-		});
-	};
-	// sitePlusMinus();
-
-
-	var siteSliderRange = function() {
-    $( "#slider-range" ).slider({
-      range: true,
-      min: 0,
-      max: 500,
-      values: [ 75, 300 ],
-      slide: function( event, ui ) {
-        $( "#amount" ).val( "$" + ui.values[ 0 ] + " - $" + ui.values[ 1 ] );
+    var jquery = window.jQuery ? Promise.resolve() : load('jquery-3.3.1.min.js');
+    jquery.then(function () {
+      var $ = window.jQuery;
+      if (carousel) {
+        stylesheet('owl.carousel.min.css');
+        stylesheet('owl.theme.default.min.css');
+        load('owl.carousel.min.js').then(function () {
+          $('.owl-carousel-2').owlCarousel({ items: 1, loop: true, margin: 30, autoplay: true, nav: true,
+            navText: ['<span class="icon-arrow_back">', '<span class="icon-arrow_forward">'],
+            responsive: { 1000: { items: 2 } } });
+          $('.slide-one-item').owlCarousel({ items: 1, loop: true, margin: 0, smartSpeed: 1000, autoplay: true, nav: true,
+            navText: ['<span class="icon-keyboard_arrow_left">', '<span class="icon-keyboard_arrow_right">'] });
+        }).catch(warn);
       }
-    });
-    $( "#amount" ).val( "$" + $( "#slider-range" ).slider( "values", 0 ) +
-      " - $" + $( "#slider-range" ).slider( "values", 1 ) );
-	};
-	// siteSliderRange();
-
-
-	var siteMagnificPopup = function() {
-		$('.image-popup').magnificPopup({
-	    type: 'image',
-	    closeOnContentClick: true,
-	    closeBtnInside: false,
-	    fixedContentPos: true,
-	    mainClass: 'mfp-no-margins mfp-with-zoom', // class to remove default margin from left and right side
-	     gallery: {
-	      enabled: true,
-	      navigateByImgClick: true,
-	      preload: [0,1] // Will preload 0 - before current, and 1 after the current image
-	    },
-	    image: {
-	      verticalFit: true
-	    },
-	    zoom: {
-	      enabled: true,
-	      duration: 300 // don't foget to change the duration also in CSS
-	    }
-	  });
-
-	  $('.popup-youtube, .popup-vimeo, .popup-gmaps').magnificPopup({
-	    disableOn: 700,
-	    type: 'iframe',
-	    mainClass: 'mfp-fade',
-	    removalDelay: 160,
-	    preloader: false,
-
-	    fixedContentPos: false
-	  });
-	};
-	siteMagnificPopup();
-
-
-	var siteCarousel = function () {
-		if ( $('.owl-carousel-2').length > 0 ) {
-			$('.owl-carousel-2').owlCarousel({
-		    center: false,
-		    items: 1,
-		    loop: true,
-				stagePadding: 0,
-		    margin: 30,
-		    autoplay: true,
-		    nav: true,
-				navText: ['<span class="icon-arrow_back">', '<span class="icon-arrow_forward">'],
-		    responsive:{
-	        600:{
-	        	
-	        	nav: true,
-	          items: 1
-	        },
-	        1000:{
-	        	
-	        	stagePadding: 0,
-	        	nav: true,
-	          items: 2
-	        },
-	        1200:{
-	        	
-	        	stagePadding: 0,
-	        	nav: true,
-	          items: 2
-	        }
-		    }
-			});
-		}
-
-		$('.slide-one-item').owlCarousel({
-	    center: false,
-	    items: 1,
-	    loop: true,
-			stagePadding: 0,
-	    margin: 0,
-	    smartSpeed: 1000,
-	    autoplay: true,
-	    pauseOnHover: false,
-	    nav: true,
-	    navText: ['<span class="icon-keyboard_arrow_left">', '<span class="icon-keyboard_arrow_right">']
-	  });
-	};
-	siteCarousel();
-
-	var siteStellar = function() {
-		$(window).stellar({
-	    responsive: false,
-	    parallaxBackgrounds: true,
-	    parallaxElements: true,
-	    horizontalScrolling: false,
-	    hideDistantElements: false,
-	    scrollProperty: 'scroll'
-	  });
-	};
-	siteStellar();
-
-	var siteCountDown = function() {
-
-		$('#date-countdown').countdown('2020/10/10', function(event) {
-		  var $this = $(this).html(event.strftime(''
-		    + '<span class="countdown-block"><span class="label">%w</span> weeks </span>'
-		    + '<span class="countdown-block"><span class="label">%d</span> days </span>'
-		    + '<span class="countdown-block"><span class="label">%H</span> hr </span>'
-		    + '<span class="countdown-block"><span class="label">%M</span> min </span>'
-		    + '<span class="countdown-block"><span class="label">%S</span> sec</span>'));
-		});
-				
-	};
-	siteCountDown();
-
-	var siteDatePicker = function() {
-
-		if ( $('.datepicker').length > 0 ) {
-			$('.datepicker').datepicker();
-		}
-
-	};
-	siteDatePicker();
-
-	var counter = function() {
-		
-		$('.section-counter').waypoint( function( direction ) {
-
-			if( direction === 'down' && !$(this.element).hasClass('ftco-animated') ) {
-
-				var comma_separator_number_step = $.animateNumber.numberStepFactories.separator(',')
-				$('.block-counter-1-number').each(function(){
-					var $this = $(this),
-						num = $this.data('number');
-						console.log(num);
-					$this.animateNumber(
-					  {
-					    number: num,
-					    numberStep: comma_separator_number_step
-					  }, 7000
-					);
-				});
-				
-			}
-
-		} , { offset: '95%' } );
-
-	}
-	counter();
-
-	
-
-});
-
+      if (popup) {
+        stylesheet('magnific-popup.css');
+        load('jquery.magnific-popup.min.js').then(function () {
+          $('.image-popup').magnificPopup({ type: 'image', gallery: { enabled: true }, image: { verticalFit: true } });
+          $('.popup-youtube, .popup-vimeo, .popup-gmaps').magnificPopup({ type: 'iframe', disableOn: 700 });
+        }).catch(warn);
+      }
+      if (datepicker) {
+        stylesheet('jquery-ui.css');
+        load('jquery-ui.js').then(function () { $('.datepicker').datepicker(); }).catch(warn);
+      }
+      if (countdown) load('jquery.countdown.min.js').then(function () {
+        var date = countdown.getAttribute('data-date');
+        if (date) $(countdown).countdown(date, function (event) { $(this).text(event.strftime('%D días %H:%M:%S')); });
+      }).catch(warn);
+      if (counter) load('jquery.animateNumber.min.js').then(function () {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            $(entry.target).find('.block-counter-1-number').each(function () {
+              $(this).animateNumber({ number: Number(this.getAttribute('data-number')) || 0 }, 1200);
+            });
+            observer.unobserve(entry.target);
+          });
+        });
+        document.querySelectorAll('.section-counter').forEach(function (item) { observer.observe(item); });
+      }).catch(warn);
+      if (bootstrap) load('popper.min.js').then(function () { return load('bootstrap.min.js'); }).catch(warn);
+    }).catch(warn);
+  }
+  function warn() { console.warn('No se pudo cargar un componente opcional de TherapyFlex.'); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();

@@ -51,11 +51,12 @@
   <section class="site-section nosotros-bio">
     <div class="container">
       <div class="row align-items-center">
-        <div class="col-lg-5 mb-4 mb-lg-0">
+        <div class="col-lg-6 mb-4 mb-lg-0">
           <div class="nosotros-bio-card">
             <span class="section-kicker">Direccion profesional</span>
             <h2>Lic. Liz Mary Tananta Panduro</h2>
             <p class="nosotros-role">Terapia F&iacute;sica y Rehabilitaci&oacute;n</p>
+            <p>C&oacute;digo Colegiatura en Tecnolog&iacute;a M&eacute;dica: <strong>CTMP 25304</strong></p>
             <p>
               Licenciada egresada de la <strong>Universidad Norbert Wiener</strong>. Especialista en Terapia Musculoesquel&eacute;tica y Terapia Traumatol&oacute;gica, con Diplomado en Terapia Manual y Ortopedia por el Centro de Innovaci&oacute;n.
             </p>
@@ -71,7 +72,7 @@
             </div>
           </div>
         </div>
-        <div class="col-lg-7">
+        <div class="col-lg-6">
           <div class="nosotros-values">
             <div class="nosotros-value">
               <span class="icon-check" aria-hidden="true"></span>

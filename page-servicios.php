@@ -80,10 +80,7 @@
 
                 <a class="servicio-resumen-card__media" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr('Ver ' . get_the_title()); ?>">
                         <?php if (has_post_thumbnail()) : ?>
-                            <?php the_post_thumbnail('large', array(
-                                'class' => 'img-fluid',
-                                'alt' => esc_attr(get_the_title() . ' en Therapy Flex Comas'),
-                            )); ?>
+                            <?php echo therapyflex_service_card_image(get_the_ID(), '(min-width: 992px) 420px, (min-width: 768px) 300px, calc(100vw - 30px)'); ?>
                         <?php endif; ?>
                 </a>
             </article>
@@ -100,7 +97,7 @@
       </div>
     </div>
 
-    <div class="block-cta-1 primary-overlay" style="background-image: url(<?php echo get_template_directory_uri(); ?>/assets/images/hero_bg_2.jpg);">
+    <div class="block-cta-1 primary-overlay" style="background-image: url(<?php echo get_template_directory_uri(); ?>/assets/images/hero_bg_2.webp);">
       <div class="container">
         <div class="row align-items-center justify-content-between">
           <div class="col-lg-7 mb-4 mb-lg-0">

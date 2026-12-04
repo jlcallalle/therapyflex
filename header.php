@@ -10,21 +10,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css?family=Rubik:400,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?php bloginfo('template_url') ?>/assets/fonts/icomoon/style.css">
+    <link rel="stylesheet" href="<?php echo esc_url(get_template_directory_uri() . '/assets/fonts/icomoon/style.css?ver=' . filemtime(get_template_directory() . '/assets/fonts/icomoon/style.css')); ?>">
     <link rel="stylesheet" href="<?php bloginfo('template_url') ?>/assets/css/bootstrap.min.css">
-    <link rel="preload" href="<?php echo esc_url(get_template_directory_uri() . '/assets/css/jquery-ui.css'); ?>" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <link rel="preload" href="<?php echo esc_url(get_template_directory_uri() . '/assets/css/owl.carousel.min.css'); ?>" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <link rel="preload" href="<?php echo esc_url(get_template_directory_uri() . '/assets/css/owl.theme.default.min.css'); ?>" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-      <link rel="stylesheet" href="<?php echo esc_url(get_template_directory_uri() . '/assets/css/jquery-ui.css'); ?>">
-      <link rel="stylesheet" href="<?php echo esc_url(get_template_directory_uri() . '/assets/css/owl.carousel.min.css'); ?>">
-      <link rel="stylesheet" href="<?php echo esc_url(get_template_directory_uri() . '/assets/css/owl.theme.default.min.css'); ?>">
-    </noscript>
     <link rel="stylesheet" href="<?php echo esc_url(get_template_directory_uri() . '/assets/css/style.css?ver=' . filemtime(get_template_directory() . '/assets/css/style.css')); ?>">
     <link rel="icon" href="<?php echo get_template_directory_uri(); ?>/assets/images/favicon.ico" type="image/x-icon">
     <?php if (is_front_page()) : ?>
-      <link rel="preload" as="image" href="<?php echo esc_url(get_template_directory_uri() . '/assets/images/hero_bg_3-mobile.jpg'); ?>" media="(max-width: 767.98px)" fetchpriority="high">
-      <link rel="preload" as="image" href="<?php echo esc_url(get_template_directory_uri() . '/assets/images/hero_bg_3.jpg'); ?>" media="(min-width: 768px)" fetchpriority="high">
+      <link rel="preload" as="image" type="image/webp" href="<?php echo esc_url(get_template_directory_uri() . '/assets/images/hero_bg_3-mobile.webp'); ?>" media="(max-width: 767.98px)" fetchpriority="high">
+      <link rel="preload" as="image" type="image/webp" href="<?php echo esc_url(get_template_directory_uri() . '/assets/images/hero_bg_3.webp'); ?>" media="(min-width: 768px)" fetchpriority="high">
     <?php endif; ?>
     <script defer src="<?php echo esc_url(get_template_directory_uri() . '/assets/js/main-header.js?ver=' . filemtime(get_template_directory() . '/assets/js/main-header.js')); ?>"></script>
     <!-- Google Tag Manager -->

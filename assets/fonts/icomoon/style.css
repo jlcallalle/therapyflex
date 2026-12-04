@@ -10,6 +10,16 @@
   font-display: swap;
 }
 
+/* Theme subset: icons outside this range keep the complete font above. */
+@font-face {
+  font-family: "icomoon";
+  src: url("fonts/icomoon-theme.woff?v=1") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+E314, U+E315, U+E5C4, U+E5C8, U+E5CD, U+E5D2, U+E84E, U+F004, U+F00C, U+F015, U+F017, U+F041, U+F061, U+F095, U+F09A, U+F0E0, U+F16D, U+F232, U+F279;
+}
+
 [class^="icon-"], [class*=" icon-"] {
   /* use !important to prevent issues with browser extensions that change fonts */
   font-family: 'icomoon' !important;
