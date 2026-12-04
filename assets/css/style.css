@@ -4028,6 +4028,30 @@ textarea:focus-visible {
   background-image: url("../images/hero_bg_3.webp");
 }
 
+.home-hero__trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.home-hero__trust li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.home-hero__trust svg {
+  flex: 0 0 20px;
+  color: #b6f0d4;
+}
+
 @media (max-width: 767.98px) {
   .home-hero {
     background-image: url("../images/hero_bg_3-mobile.webp");
@@ -4345,32 +4369,67 @@ textarea:focus-visible {
   font-size: 17px;
   line-height: 1.8;
 }
-.home-centro__services { margin-bottom: 26px; }
-.home-centro__services a {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 72px;
-  padding: 14px 0;
-  border-bottom: 1px solid #e2ece7;
-  color: #203d32;
-  font-size: 15px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: color 0.2s ease;
+.home-centro__steps {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
 }
-.home-centro__service-icon {
+.home-centro__steps li {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid #e0ede7;
+  border-radius: 14px;
+  background: #f0f7f3;
+}
+.home-centro__step-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+.home-centro__step-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 42px;
+  width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: #edf6f0;
+  background: #d8ede2;
   color: #0e584a;
-  font-size: 20px;
 }
-.home-centro__services a > .icon-arrow-right { margin-left: auto; }
+.home-centro__step-number {
+  color: #0e584a;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+.home-centro__steps h3 {
+  margin: 0 0 6px;
+  color: #203d32;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.home-centro__steps p {
+  margin: 0;
+  color: #596b64;
+  font-size: 15px;
+  line-height: 1.7;
+}
+@media (max-width: 575.98px) {
+  .home-centro__steps li {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 14px;
+    padding: 18px;
+  }
+  .home-centro__steps h3 { font-size: 17px; }
+}
 .home-centro__team {
   display: inline-flex;
   align-items: center;
@@ -4469,7 +4528,10 @@ textarea:focus-visible {
   transition: background-color 0.2s ease;
 }
 .home-centro__cta:hover { background: #083e34; color: #fff; text-decoration: none; }
-.home-centro__services a:hover, .home-centro__team:hover { color: #08715b; text-decoration: underline; }
+.home-centro__actions { display: grid; gap: 12px; }
+.home-centro__cta--map { border: 1px solid #c7ddd2; background: #f4f9f6; color: #0e584a; }
+.home-centro__cta--map:hover { background: #e7f2eb; color: #083e34; }
+.home-centro__team:hover { color: #08715b; text-decoration: underline; }
 .home-centro a:focus-visible { outline: 3px solid #c77b24; outline-offset: 5px; border-radius: 6px; }
 .home-centro__note { margin: 12px 0 0; color: #61746a; font-size: 12px; line-height: 1.6; text-align: center; }
 @media (max-width: 991.98px) {

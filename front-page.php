@@ -19,17 +19,30 @@
                             <h1>Fisioterapia y Rehabilitación en Comas</h1>
                         </div>
                         <p class="texto-banner mt-3">
-                          En Therapy Flex te atendemos en Urb. El Álamo, Comas. Consulta por terapia física, rehabilitación o fisioterapia deportiva y coordina una evaluación según tu motivo de consulta.
+                        En TherapyFlex, tu centro de terapia física en Comas, Lima Norte, nuestros fisioterapeutas licenciados evalúan tu caso y diseñan un tratamiento personalizado. Tratamos lesiones musculares, articulares y deportivas para ayudarte a aliviar el dolor, recuperar la movilidad y retomar tus actividades diarias.
                         </p>
                         <div class="box-btn-slider mt-4">
                             <a class="btn btn-primary btn-pill"
                               href="https://wa.me/51920830776?text=Hola%20👋%20Vengo%20de%20la%20web%20de%20Therapy%20Flex%20y%20deseo%20agendar%20una%20cita%20de%20terapia%20física"
                               onclick="fbq('trackCustom', 'WhatsAppClick', {ubicacion: 'banner_principal'});"
                               role="button">
-                                <span><span class="icon-whatsapp"></span> SOLICITAR EVALUACIÓN</span>
+                                <span><span class="icon-whatsapp"></span> AGENDA TU EVALUACIÓN GRATUITA</span>
                             </a>
                         </div>
-                        
+                        <ul class="home-hero__trust" aria-label="Nuestra atenci&oacute;n">
+                          <li>
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                            <span>Atenci&oacute;n personalizada</span>
+                          </li>
+                          <li>
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                            <span>Evaluaci&oacute;n gratuita</span>
+                          </li>
+                          <li>
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                            <span>Atenci&oacute;n previa cita</span>
+                          </li>
+                        </ul>
                     </div>
                 </div>
 
@@ -153,41 +166,41 @@
       <div class="container">
         <div class="home-centro__layout">
           <div class="home-centro__content">
-            <span class="home-centro__eyebrow">THERAPY FLEX · COMAS</span>
-            <h2 id="centro-comas-titulo">Tu centro de rehabilitación <span>en Comas</span></h2>
-            <p class="home-centro__intro">Encuentra la atención que buscas: terapia física y rehabilitación, fisioterapia para tu actividad deportiva o descarga muscular. Consulta al equipo para orientar tu primera visita.</p>
-            <div class="home-centro__services" aria-label="Explora nuestros servicios">
-              <a href="<?php echo esc_url(home_url('/servicios/terapia-fisica-y-rehabilitacion/')); ?>">
-                <span class="home-centro__service-icon icon-accessibility" aria-hidden="true"></span>
-                <span>Terapia física y rehabilitación</span>
-                <span class="icon-arrow-right" aria-hidden="true"></span>
-              </a>
-              <a href="<?php echo esc_url(home_url('/servicios/fisioterapia-deportiva/')); ?>">
-                <span class="home-centro__service-icon icon-accessibility" aria-hidden="true"></span>
-                <span>Fisioterapia deportiva</span>
-                <span class="icon-arrow-right" aria-hidden="true"></span>
-              </a>
-              <a href="<?php echo esc_url(home_url('/servicios/descarga-muscular/')); ?>">
-                <span class="home-centro__service-icon icon-heart" aria-hidden="true"></span>
-                <span>Descarga muscular en Comas</span>
-                <span class="icon-arrow-right" aria-hidden="true"></span>
-              </a>
-            </div>
-            <a class="home-centro__team" href="<?php echo esc_url(home_url('/nosotros/')); ?>">Conoce a la profesional de Therapy Flex <span class="icon-arrow-right" aria-hidden="true"></span></a>
+            <span class="home-centro__eyebrow">CÓMO AGENDAR</span>
+            <h2 id="centro-comas-titulo">Así empieza <span>tu atención</span></h2>
+            <p class="home-centro__intro">Tres pasos para tu primera visita a Therapy Flex en Comas.</p>
+            <ol class="home-centro__steps">
+              <li>
+                <div class="home-centro__step-top"><span class="home-centro__step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-2 2V11.5a9.5 9.5 0 0 1 19 0Z"></path><path d="M7 11h.01M12 11h.01M17 11h.01"></path></svg></span><span class="home-centro__step-number" aria-hidden="true">01</span></div>
+                <div><h3>Cuéntanos qué necesitas</h3><p>Escríbenos por WhatsApp y consulta los horarios disponibles para coordinar tu cita.</p></div>
+              </li>
+              <li>
+                <div class="home-centro__step-top"><span class="home-centro__step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v5a4 4 0 0 0 8 0V3M4 3h4m4 0h4m-6 9v4a5 5 0 0 0 10 0v-1"></path><circle cx="20" cy="12" r="3"></circle></svg></span><span class="home-centro__step-number" aria-hidden="true">02</span></div>
+                <div><h3>Evaluamos tu caso</h3><p>En tu visita, el equipo revisa tu motivo de consulta y tus necesidades antes de orientar la atención.</p></div>
+              </li>
+              <li>
+                <div class="home-centro__step-top"><span class="home-centro__step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"></rect><rect x="9" y="2" width="6" height="4" rx="1"></rect><path d="M9 11h6m-6 4h6"></path></svg></span><span class="home-centro__step-number" aria-hidden="true">03</span></div>
+                <div><h3>Te explicamos los siguientes pasos</h3><p>Según la evaluación, te presentamos las opciones de atención y resolvemos tus dudas sobre el plan.</p></div>
+              </li>
+            </ol>
+            <a class="home-centro__team" href="<?php echo esc_url(home_url('/nosotros/#nosotros-equipo-titulo')); ?>">Conoce a nuestro equipo <span class="icon-arrow-right" aria-hidden="true"></span></a>
           </div>
           <aside class="home-centro__location" aria-labelledby="centro-comas-ubicacion">
             <div class="home-centro__location-top">
               <span class="home-centro__pin icon-map-marker" aria-hidden="true"></span>
               <span class="home-centro__location-label">TE ESPERAMOS EN</span>
               <h3 id="centro-comas-ubicacion">El Álamo, Comas</h3>
-              <p>Tu próxima visita empieza aquí.</p>
+              <p>Encuentra nuestra sede y coordina tu visita.</p>
             </div>
             <div class="home-centro__location-body">
               <span class="home-centro__address-label">DIRECCIÓN</span>
               <address>Urb. El Álamo, Mz. E2 Lt. 26<br>Calle 24, Comas <span class="home-centro__floor">Segundo piso</span></address>
-              <p class="home-centro__travel">¿Vienes de otra zona de Lima Norte? Consulta la ubicación y la disponibilidad antes de tu visita.</p>
-              <a class="home-centro__cta" href="<?php echo esc_url(home_url('/contacto/')); ?>">Cómo llegar y solicitar una cita <span class="icon-arrow-right" aria-hidden="true"></span></a>
-              <p class="home-centro__note">Confirmamos la disponibilidad al atender tu solicitud.</p>
+              <p class="home-centro__travel">¿Vienes de otra zona de Lima Norte? Revisa la ubicación en Google Maps.</p>
+              <div class="home-centro__actions">
+                <a class="home-centro__cta" href="https://wa.me/51920830776?text=Hola%2C%20deseo%20solicitar%20una%20cita%20en%20Therapy%20Flex%2C%20sede%20Comas.%20%C2%BFQu%C3%A9%20horarios%20tienen%20disponibles%3F">Solicitar cita <span class="icon-arrow-right" aria-hidden="true"></span></a>
+                <a class="home-centro__cta home-centro__cta--map" href="https://share.google/iNYeVxrLVBnaMBqv1" target="_blank" rel="noopener noreferrer">Cómo llegar <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
+              </div>
+              <p class="home-centro__note">Confirmamos tu horario por WhatsApp.</p>
             </div>
           </aside>
           </div>
