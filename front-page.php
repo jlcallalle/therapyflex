@@ -16,10 +16,10 @@
                     <div class="wrapper-slider">
                         <div
                             class="title-banner mb-4">
-                            <h1>Fisioterapia y Rehabilitación en Comas</h1>
+                            <h1>Centro de Fisioterapia y Rehabilitación en Comas</h1>
                         </div>
                         <p class="texto-banner mt-3">
-                        En TherapyFlex, tu centro de terapia física en Comas, Lima Norte, nuestros fisioterapeutas licenciados evalúan tu caso y diseñan un tratamiento personalizado. Tratamos lesiones musculares, articulares y deportivas para ayudarte a aliviar el dolor, recuperar la movilidad y retomar tus actividades diarias.
+                        En TherapyFlex, nuestros fisioterapeutas licenciados te evalúan y diseñan un plan de terapia física según tus necesidades. Si tienes dolor o una lesión muscular, articular o deportiva, te ayudamos a recuperar la movilidad y retomar tus actividades diarias.
                         </p>
                         <div class="box-btn-slider mt-4">
                             <a class="btn btn-primary btn-pill"
@@ -194,7 +194,7 @@
             </div>
             <div class="home-centro__location-body">
               <span class="home-centro__address-label">DIRECCIÓN</span>
-              <address>Urb. El Álamo, Mz. E2 Lt. 26<br>Calle 24, Comas <span class="home-centro__floor">Segundo piso</span></address>
+              <address>Av. Trapiche, Urb. El Álamo, Mz. E2 Lt. 26<br>Calle 24, Comas <span class="home-centro__floor">Segundo piso</span></address>
               <p class="home-centro__travel">¿Vienes de otra zona de Lima Norte? Revisa la ubicación en Google Maps.</p>
               <div class="home-centro__actions">
                 <a class="home-centro__cta" href="https://wa.me/51920830776?text=Hola%2C%20deseo%20solicitar%20una%20cita%20en%20Therapy%20Flex%2C%20sede%20Comas.%20%C2%BFQu%C3%A9%20horarios%20tienen%20disponibles%3F">Solicitar cita <span class="icon-arrow-right" aria-hidden="true"></span></a>
@@ -524,6 +524,49 @@
       </div>
     </div>
 
+
+    <section class="site-section home-faq" id="preguntas-frecuentes" aria-labelledby="home-faq-titulo">
+      <div class="container">
+        <div class="home-faq__layout">
+          <header class="home-faq__heading">
+            <span class="home-faq__eyebrow">ANTES DE TU VISITA</span>
+            <h2 id="home-faq-titulo">Preguntas <span>frecuentes</span></h2>
+            <p>Resolvemos tus dudas sobre la atención en TherapyFlex, nuestro centro de fisioterapia y rehabilitación en Comas.</p>
+            <a class="home-faq__contact" href="https://wa.me/51920830776?text=Hola%2C%20tengo%20una%20consulta%20sobre%20la%20atenci%C3%B3n%20en%20TherapyFlex.">¿Tienes otra consulta? Escríbenos <span aria-hidden="true">→</span></a>
+          </header>
+          <div class="home-faq__list">
+            <details>
+              <summary>¿Qué servicios ofrecen en TherapyFlex?</summary>
+              <p>Ofrecemos terapia física y rehabilitación, fisioterapia deportiva y descarga muscular. Si no sabes qué servicio elegir, escríbenos para coordinar una evaluación y conocer las opciones según tus necesidades. Puedes consultar <a href="<?php echo esc_url(home_url('/servicios/')); ?>">nuestros servicios</a>.</p>
+            </details>
+            <details>
+              <summary>¿Cómo es la primera visita y qué debo llevar?</summary>
+              <p>En la primera visita, nuestros fisioterapeutas revisan tu motivo de consulta y tus necesidades para orientarte sobre el plan de atención. Lleva los informes médicos o indicaciones previas que tengas y usa ropa cómoda que permita revisar la zona de consulta.</p>
+            </details>
+            <details>
+              <summary>¿Cuántas sesiones voy a necesitar?</summary>
+              <p>El número de sesiones se define a partir de la evaluación y se revisa según tu evolución. Durante tu visita te explicaremos el plan propuesto y resolveremos tus dudas antes de empezar.</p>
+            </details>
+            <details>
+              <summary>¿Cuál es el costo de las sesiones?</summary>
+              <p>Escríbenos al <a href="https://wa.me/51920830776">920 830 776</a> para consultar las tarifas vigentes del servicio que necesitas. Antes de coordinar tu visita, confirma el costo, la duración y qué incluye la atención.</p>
+            </details>
+            <details>
+              <summary>¿Dónde está ubicado el centro?</summary>
+              <p>Estamos en Urb. El Álamo, Mz. E2 Lt. 26, Calle 24, segundo piso, Comas. Como referencia, estamos a espaldas de la pollería Gios, a media cuadra de la Universidad San Martín de Porres. Revisa <a href="https://share.google/iNYeVxrLVBnaMBqv1" target="_blank" rel="noopener noreferrer">cómo llegar en Google Maps</a> para planificar tu visita.</p>
+            </details>
+            <details>
+              <summary>¿Hacen fisioterapia a domicilio?</summary>
+              <p>Sí, en Comas, cuando hay movilidad reducida, recuperación post-operatoria o dificultades para trasladarse. La cobertura y el plan se confirman tras la evaluación.</p>
+            </details>
+            <details>
+              <summary>¿Cómo puedo agendar una cita?</summary>
+              <p>Puedes <a href="https://wa.me/51920830776">escribirnos por WhatsApp</a> o enviarnos una solicitud desde la <a href="<?php echo esc_url(home_url('/contacto/')); ?>">página de contacto</a>. Cuéntanos qué necesitas y consulta los horarios disponibles. Tu cita queda coordinada cuando el equipo confirma el horario.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <div class="site-section">
       <div class="container">
