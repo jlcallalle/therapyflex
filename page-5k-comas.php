@@ -29,10 +29,11 @@ get_header();
   <main id="contenido-principal" class="tf5k-page tf5k-shell">
     <section class="tf5k-hero" aria-labelledby="tf5k-title">
       <span class="tf5k-eyebrow">CELEBRAMOS LOS 65 AÑOS DE COMAS</span>
-      <h1 id="tf5k-title">¡Tu bienestar, <span>cerca de casa!</span></h1>
-      <p class="tf5k-lead">Un beneficio especial para vecinos, familias y participantes de la Gran Carrera 5K de Comas.</p>
+      <h1 id="tf5k-title">¡Tu centro de terapia física <span>en El Álamo, Comas!</span></h1>
+      <p class="tf5k-lead">Atención profesional para tu bienestar físico, cerca de casa.</p>
+      <p class="tf5k-lead">En TherapyFlex Comas celebramos nuestro distrito con una evaluación de terapia física gratuita y 20% de descuento en tu primera sesión. Un beneficio para vecinos, familias y participantes de la carrera 5K.</p>
       <figure class="tf5k-photo">
-        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/servicio.webp'); ?>" width="1080" height="1080" alt="Sesión de fisioterapia en nuestro centro TherapyFlex en Comas" fetchpriority="high">
+        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/fortalecimiento.jpg'); ?>" width="1600" height="904" alt="Paciente realizando ejercicios supervisados por una fisioterapeuta en TherapyFlex, Comas" fetchpriority="high">
         <figcaption><span>5K COMAS</span> Contigo antes y después de la meta</figcaption>
       </figure>
     </section>
