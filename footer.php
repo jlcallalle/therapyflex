@@ -37,8 +37,8 @@
             </div>
           </div>
           <div class="col-lg-4" id="suscripcion-footer">
-            <h2 class="footer-heading mb-4">Suscríbete</h2>
-            <p>Suscríbete a nuestro blog y recibe el 10% de descuento en tu primera cita.</p>
+            <h2 class="footer-heading mb-4">Consejos y promociones</h2>
+            <p>Suscríbete y recibe por correo consejos para tu bienestar físico, novedades y promociones de TherapyFlex.</p>
             
             <?php if (isset($_GET['suscripcion']) && $_GET['suscripcion'] === 'ok') : ?>
               <div class="alert alert-success py-2">

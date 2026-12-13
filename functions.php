@@ -101,6 +101,9 @@ function therapyflex_clean_meta_text($text, $limit = 155) {
 }
 
 function therapyflex_get_seo_description() {
+    if (is_page('5k-comas')) {
+        return 'Registra tu beneficio de TherapyFlex por la campaña 5K Comas. Evaluación de terapia física y atención en Urb. El Álamo, Comas.';
+    }
     if (is_front_page() || is_home()) {
         return therapyflex_get_default_description();
     }

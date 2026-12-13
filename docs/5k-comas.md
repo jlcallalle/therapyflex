@@ -2,6 +2,8 @@
 
 La página existente con slug `5k-comas` usa automáticamente `page-5k-comas.php` cuando tiene la plantilla predeterminada de WordPress. Conserva el contenido que se haya escrito en el editor, entre los beneficios y el formulario. No crea ni publica una nueva página.
 
+Utiliza el header y footer compartidos mediante `get_header()` y `get_footer()`, con el menú, redes y suscripción del sitio. Los estilos de la campaña se limitan al elemento principal para no alterar estas secciones. La descripción SEO se integra en el generador de metadatos del tema.
+
 El diseño sigue la referencia entregada: aniversario de 65 años, evaluación gratuita y 20% en la primera sesión. El formulario permite registrarse como vecino o asistente al evento, o como participante de la carrera 5K. No se inventan fechas de vigencia ni se confirma una cita al registrar la solicitud. La foto pertenece a los materiales existentes del centro.
 
 ## Registros

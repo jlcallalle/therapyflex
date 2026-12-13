@@ -48,10 +48,18 @@ async function main() {
       return value.result.value;
     };
     await tab('Page.enable');
+    await tab('Network.enable');
+    // Shared header contains analytics and hosted fonts; keep previews entirely local.
+    await tab('Network.setBlockedURLs', { urls: ['http://*', 'https://*'] });
     await tab('Emulation.setDeviceMetricsOverride', { width: 1100, height: 900, deviceScaleFactor: 1, mobile: false });
     await tab('Page.navigate', { url: pathToFileURL(path.resolve(preview)).href });
     await evaluate(`new Promise(resolve => { const done = () => Promise.all(Array.from(document.images, img => img.decode().catch(() => {}))).then(() => resolve(true)); if (document.readyState === 'complete') done(); else window.addEventListener('load', done, {once:true}); })`);
     assert.equal(await evaluate('document.querySelector(".tf5k-shell").getBoundingClientRect().width'), 820);
+    assert.equal(await evaluate('document.querySelectorAll("main").length'), 1);
+    assert.equal(await evaluate('document.querySelectorAll(".site-navbar").length'), 1);
+    assert.equal(await evaluate('document.querySelectorAll(".site-footer").length'), 1);
+    assert.equal(await evaluate('document.querySelectorAll(".tf5k-brand, .tf5k-footer").length'), 0);
+    assert.equal(await evaluate('document.querySelector(".site-navbar").contains(document.querySelector(".tf5k-shell"))'), false);
     assert.equal(await evaluate('Array.from(document.images).every(img => img.naturalWidth > 0)'), true);
     if (success) {
       assert.equal(await evaluate('document.querySelector(".tf5k-form")'), null);
@@ -76,6 +84,13 @@ async function main() {
       await tab('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile });
       await evaluate('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))');
       assert.equal(await evaluate('document.documentElement.scrollWidth <= window.innerWidth'), true, name + ' overflows horizontally');
+      if (mobile) {
+        await evaluate(`document.querySelector('.site-menu-toggle').click()`);
+        assert.equal(await evaluate('document.body.classList.contains("offcanvas-menu")'), true);
+        assert.equal(await evaluate('document.querySelector(".site-menu-toggle").getAttribute("aria-expanded")'), 'true');
+        await evaluate(`document.querySelector('.site-mobile-menu-close button').click()`);
+        assert.equal(await evaluate('document.body.classList.contains("offcanvas-menu")'), false);
+      }
       const metrics = await tab('Page.getLayoutMetrics');
       const size = metrics.cssContentSize;
       const screenshot = await tab('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: size.width, height: size.height, scale: 1 } });

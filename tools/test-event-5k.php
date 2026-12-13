@@ -60,11 +60,23 @@ if (($argv[1] ?? '') === '--preview') {
     }
     function wp_footer() { echo '<script src="' . get_template_directory_uri() . '/assets/js/event-5k.js"></script>'; }
     function get_template_directory_uri() { return 'file:///' . str_replace('\\', '/', dirname(__DIR__)); }
+    function get_template_directory() { return dirname(__DIR__); }
+    function get_header() { require dirname(__DIR__) . '/header.php'; }
+    function get_footer() { require dirname(__DIR__) . '/footer.php'; }
+    function bloginfo($key) { if ($key === 'template_url') echo get_template_directory_uri(); }
+    function is_front_page() { return false; }
+    function is_page($slug = '') { return $slug === '' || $slug === '5k-comas'; }
+    function is_page_template($template = '') { return false; }
+    function is_singular($type = '') { return false; }
+    function get_post() { return (object) array('post_name' => '5k-comas'); }
+    function get_post_field($field, $post) { return $post->$field ?? ''; }
+    function number_format_i18n($number, $decimals = 0) { return number_format($number, $decimals); }
+    function _n($singular, $plural, $count, $domain = '') { return $count === 1 ? $singular : $plural; }
     function get_option($name, $default = false) { return $default; }
     function nocache_headers() {}
     function have_posts() { return false; }
     function admin_url($path) { return 'https://example.test/wp-admin/' . $path; }
-    function wp_nonce_field() { echo '<input type="hidden" name="tf5k_nonce" value="test-nonce">'; }
+    function wp_nonce_field($action = -1, $name = '_wpnonce') { echo '<input type="hidden" name="' . esc_attr($name) . '" value="test-nonce">'; }
     function checked($a, $b) { if ($a === $b) echo 'checked'; }
     if (($argv[3] ?? '') === 'success') $_GET['registro'] = 'ok';
     ob_start();

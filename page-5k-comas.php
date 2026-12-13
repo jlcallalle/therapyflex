@@ -24,25 +24,9 @@ Me registré en la campaña por el 65.º aniversario de Comas y deseo acceder a 
 
 Quisiera agendar mi cita. ¿Qué horarios tienen disponibles?
 MESSAGE;
+get_header();
 ?>
-<!DOCTYPE html>
-<html <?php language_attributes(); ?>>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Registra tu beneficio de TherapyFlex por la campaña 5K Comas. Evaluación de terapia física y atención en Urb. El Álamo, Comas.">
-  <link rel="icon" href="<?php echo esc_url(get_template_directory_uri() . '/assets/images/favicon.ico'); ?>">
-  <?php wp_head(); ?>
-</head>
-<body <?php body_class('tf5k-page'); ?>>
-<?php wp_body_open(); ?>
-<a class="tf5k-skip" href="#registro">Ir al formulario</a>
-<div class="tf5k-shell">
-  <header class="tf5k-brand">
-    <a href="<?php echo esc_url(home_url('/')); ?>" aria-label="TherapyFlex, ir al inicio"><img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/logo.svg'); ?>" width="160" height="68" alt="TherapyFlex"></a>
-    <p>Fisioterapia y rehabilitación</p>
-  </header>
-  <main id="contenido-principal">
+  <main id="contenido-principal" class="tf5k-page tf5k-shell">
     <section class="tf5k-hero" aria-labelledby="tf5k-title">
       <span class="tf5k-eyebrow">CELEBRAMOS LOS 65 AÑOS DE COMAS</span>
       <h1 id="tf5k-title">¡Tu bienestar, <span>cerca de casa!</span></h1>
@@ -114,8 +98,4 @@ MESSAGE;
       <a class="tf5k-whatsapp" href="https://wa.me/51920830776?text=Hola%2C%20quiero%20consultar%20por%20el%20beneficio%20de%20la%20campa%C3%B1a%205K%20Comas.">Consultar por WhatsApp <span aria-hidden="true">↗</span></a>
     </section>
   </main>
-  <footer class="tf5k-footer">TherapyFlex · Tu centro de fisioterapia, cerca de casa.</footer>
-</div>
-<?php wp_footer(); ?>
-</body>
-</html>
+<?php get_footer(); ?>
