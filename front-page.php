@@ -571,252 +571,257 @@
     <div class="site-section">
       <div class="container">
         <div class="row">
-          <section class="tf-gallery" id="galeria">
+          <section class="tf-gallery" id="galeria" aria-labelledby="galeria-titulo">
             <div class="tf-gallery-header">
-              <h2>Galería de Terapia Física en Comas – Therapy Flex</h2>
+              <h2 id="galeria-titulo">Conoce nuestra atención</h2>
               <p>
-              Conoce algunos casos reales de pacientes atendidos en nuestro centro de 
+              Momentos de nuestras sesiones y de la atención a nuestros pacientes en 
               terapia física y rehabilitación en Urb. El Álamo, Retablo – Comas.
               
             </p>
             </div>
 
-            <div class="tf-gallery-grid">
-              <div class="tf-gallery-item">
+            <div class="tf-gallery-grid" id="galeria-fotos">
+              <figure class="tf-gallery-item">
               
-                <img
+                <button class="tf-gallery-open" type="button" aria-label="Ampliar fotografía"><img
                   src="<?php echo get_template_directory_uri(); ?>/assets/images/thumbs/servicio-thumb.jpg"
                   data-full="<?php echo get_template_directory_uri(); ?>/assets/images/servicio.webp"
                   alt="Terapia física para dolor lumbar en Therapy Flex, Urb. El Álamo, Comas"
                   loading="lazy"
                   width="420"
                   height="420"
-                />
+                /></button>
                 <figcaption class="tf-gallery-caption">
                   Terapia física en zona lumbar
                 </figcaption>
-              </div>
-              <div class="tf-gallery-item">
-                <img
+              </figure>
+              <figure class="tf-gallery-item">
+                <button class="tf-gallery-open" type="button" aria-label="Ampliar fotografía"><img
                   src="<?php echo get_template_directory_uri(); ?>/assets/images/thumbs/ari-thumb.jpg"
                   data-full="<?php echo get_template_directory_uri(); ?>/assets/images/ari.jpg"
                   alt="Paciente de alta luego de rehabilitación física en Therapy Flex, Comas"
                   loading="lazy"
                   width="420"
                   height="745"
-                />
+                /></button>
                 <figcaption class="tf-gallery-caption">
                   Paciente de alta después de su rehabilitación
                 </figcaption>
-              </div>
-              <div class="tf-gallery-item">
-                <img
+              </figure>
+              <figure class="tf-gallery-item">
+                <button class="tf-gallery-open" type="button" aria-label="Ampliar fotografía"><img
                   src="<?php echo get_template_directory_uri(); ?>/assets/images/thumbs/puncion-seca-thumb.jpg"
                   data-full="<?php echo get_template_directory_uri(); ?>/assets/images/puncion-seca.jpg"
                   alt="Aplicación de punción en Therapy Flex Retablo, Comas"
                   loading="lazy"
                   width="420"
                   height="560"
-                />
+                /></button>
                 <figcaption class="tf-gallery-caption">
                   Aplicación de punción seca
                 </figcaption>
-              </div>
-              <div class="tf-gallery-item">
-                <img
+              </figure>
+              <figure class="tf-gallery-item">
+                <button class="tf-gallery-open" type="button" aria-label="Ampliar fotografía"><img
                   src="<?php echo get_template_directory_uri(); ?>/assets/images/thumbs/estiramiento-thumb.jpg"
                   data-full="<?php echo get_template_directory_uri(); ?>/assets/images/estiramiento.jpg"
                   alt="Ejercicios de fortalecimiento de gemelos en terapia física en Comas"
                   loading="lazy"
                   width="420"
                   height="560"
-                />
-                <div class="tf-gallery-caption">Ejercicios de fortalecimiento de gemelos</div>
-              </div>
-              <div class="tf-gallery-item">
-                <img
+                /></button>
+                <figcaption class="tf-gallery-caption">Ejercicios de fortalecimiento de gemelos</figcaption>
+              </figure>
+              <figure class="tf-gallery-item">
+                <button class="tf-gallery-open" type="button" aria-label="Ampliar fotografía"><img
                   src="<?php echo get_template_directory_uri(); ?>/assets/images/thumbs/magento-thumb.jpg"
                   data-full="<?php echo get_template_directory_uri(); ?>/assets/images/magento.jpg"
                   alt="Sesión de magnetoterapia en centro de terapia física Therapy Flex, Comas"
                   loading="lazy"
                   width="420"
                   height="560"
-                />
+                /></button>
                 <figcaption class="tf-gallery-caption">
                   Magnetoterapia en sesión de rehabilitación
                 </figcaption>
-              </div>
-              <div class="tf-gallery-item">
-                <img
+              </figure>
+              <figure class="tf-gallery-item">
+                <button class="tf-gallery-open" type="button" aria-label="Ampliar fotografía"><img
                   src="<?php echo get_template_directory_uri(); ?>/assets/images/thumbs/cliente-thumb.jpg"
                   data-full="<?php echo get_template_directory_uri(); ?>/assets/images/cliente.jpg"
                   alt="Paciente de alta luego de tratamiento de rehabilitación en Therapy Flex"
                   loading="lazy"
                   width="420"
                   height="745"
-                />
+                /></button>
                 <figcaption class="tf-gallery-caption">
                   Paciente de alta satisfecha con su tratamiento
                 </figcaption>
-              </div>
+              </figure>
 
-              <div class="tf-gallery-item">
-                <img
+              <figure class="tf-gallery-item">
+                <button class="tf-gallery-open" type="button" aria-label="Ampliar fotografía"><img
                   src="<?php echo get_template_directory_uri(); ?>/assets/images/thumbs/abuela-thumb.jpg"
                   data-full="<?php echo get_template_directory_uri(); ?>/assets/images/abuela.jpg"
                   alt="Fisioterapia en adulto mayor en Urb. El Álamo, Comas"
                   loading="lazy"
                   width="420"
                   height="745"
-                />
+                /></button>
                 <figcaption class="tf-gallery-caption">
                   Fisioterapia en adulto mayor
                 </figcaption>
-              </div>
+              </figure>
 
-              <div class="tf-gallery-item">
-                <img
+              <figure class="tf-gallery-item">
+                <button class="tf-gallery-open" type="button" aria-label="Ampliar fotografía"><img
                   src="<?php echo get_template_directory_uri(); ?>/assets/images/thumbs/ejercicio-pie-thumb.jpg"
                   data-full="<?php echo get_template_directory_uri(); ?>/assets/images/ejercicio-pie.jpg"
                   alt="Terapia de tobillo y pie para lesión en Therapy Flex Comas"
                   loading="lazy"
                   width="420"
                   height="745"
-                />
+                /></button>
                 <figcaption class="tf-gallery-caption">
                   Terapia en tobillo y pie
                 </figcaption>
-              </div>
+              </figure>
 
 
-              <div class="tf-gallery-item">
-                <img
+              <figure class="tf-gallery-item">
+                <button class="tf-gallery-open" type="button" aria-label="Ampliar fotografía"><img
                   src="<?php echo get_template_directory_uri(); ?>/assets/images/thumbs/fractura-thumb.jpg"
                   data-full="<?php echo get_template_directory_uri(); ?>/assets/images/fractura.jpg"
                   alt="Fractura de tibia y peroné con rehabilitación exitosa"
                   loading="lazy"
                   width="420"
                   height="560"
-                />
+                /></button>
                 <figcaption class="tf-gallery-caption">
                   Fractura de tibia y peroné con rehabilitación exitosa
                 </figcaption>
-              </div>
+              </figure>
 
-              <div class="tf-gallery-item">
-                <img
+              <figure class="tf-gallery-item">
+                <button class="tf-gallery-open" type="button" aria-label="Ampliar fotografía"><img
                   src="<?php echo get_template_directory_uri(); ?>/assets/images/thumbs/domicilio-thumb.jpg"
                   data-full="<?php echo get_template_directory_uri(); ?>/assets/images/domicilio.jpg"
                   alt="Terapia física a domicilio en Comas, Therapy Flex"
                   loading="lazy"
                   width="420"
                   height="744"
-                />
+                /></button>
                 <figcaption class="tf-gallery-caption">
                   Terapia física a domicilio para pacientes adulto mayor con movilidad reducida
                 </figcaption>
-              </div>
+              </figure>
 
-              <div class="tf-gallery-item">
-                <img
+              <figure class="tf-gallery-item">
+                <button class="tf-gallery-open" type="button" aria-label="Ampliar fotografía"><img
                   src="<?php echo get_template_directory_uri(); ?>/assets/images/thumbs/descarga-thumb.jpg"
                   data-full="<?php echo get_template_directory_uri(); ?>/assets/images/descarga.jpg"
                   alt="Descarga muscular con pistola de masaje en Therapy Flex Comas"
                   loading="lazy"
                   width="420"
                   height="560"
-                />
+                /></button>
                 <figcaption class="tf-gallery-caption">
-                  Descarga munscular con pistola de masaje para aliviar dolor y mejorar recuperación
+                  Descarga muscular con pistola de masaje
                 </figcaption>
-              </div>
+              </figure>
 
-              <div class="tf-gallery-item">
-                <img
+              <figure class="tf-gallery-item">
+                <button class="tf-gallery-open" type="button" aria-label="Ampliar fotografía"><img
                   src="<?php echo get_template_directory_uri(); ?>/assets/images/thumbs/ubicacion-thumb.jpg"
                   data-full="<?php echo get_template_directory_uri(); ?>/assets/images/ubicacion.jpg"
                   alt="Ubicación de Therapy Flex en Urb. El Álamo, Retablo, Comas"
                   loading="lazy"
                   width="420"
                   height="745"
-                />
+                /></button>
                 <figcaption class="tf-gallery-caption">
                   Ubícanos en Urb. El Álamo, Retablo, Comas
                 </figcaption>
-              </div>
+              </figure>
 
               <!-- nuevo -->
 
               
 
-              <div class="tf-gallery-item">
-                <img
+              <figure class="tf-gallery-item">
+                <button class="tf-gallery-open" type="button" aria-label="Ampliar fotografía"><img
                   src="<?php echo get_template_directory_uri(); ?>/assets/images/thumbs/descarga_run-thumb.jpg"
                   data-full="<?php echo get_template_directory_uri(); ?>/assets/images/descarga_run.jpg"
                   alt="Descarga muscular y fortalecimiento para corredor en Therapy Flex Comas"
                   loading="lazy"
                   width="420"
                   height="744"
-                />
+                /></button>
                 <figcaption class="tf-gallery-caption">
-                  Sesion de descarga muscular y fortalecimiento para corredor
+                  Sesión de descarga muscular y fortalecimiento para corredor
                 </figcaption>
-              </div>
+              </figure>
 
-              <div class="tf-gallery-item">
-                <img
+              <figure class="tf-gallery-item">
+                <button class="tf-gallery-open" type="button" aria-label="Ampliar fotografía"><img
                   src="<?php echo get_template_directory_uri(); ?>/assets/images/thumbs/fractura_maleolo-thumb.jpg"
                   data-full="<?php echo get_template_directory_uri(); ?>/assets/images/fractura_maleolo.jpg"
                   alt="Rehabilitación de fractura de maléolo en Therapy Flex Comas"
                   loading="lazy"
                   width="420"
                   height="744"
-                />
+                /></button>
                 <figcaption class="tf-gallery-caption">
-                  Fractura de maleolo con rehabilitación exitosa en Therapy Flex Comas
+                  Fractura de maléolo con rehabilitación exitosa en Therapy Flex Comas
                 </figcaption>
-              </div>
+              </figure>
 
-              <div class="tf-gallery-item">
-                <img
+              <figure class="tf-gallery-item">
+                <button class="tf-gallery-open" type="button" aria-label="Ampliar fotografía"><img
                   src="<?php echo get_template_directory_uri(); ?>/assets/images/thumbs/masaje-thumb.jpg"
                   data-full="<?php echo get_template_directory_uri(); ?>/assets/images/masaje.jpg"
                   alt="Masaje terapéutico para tensión cervical en Therapy Flex Comas"
                   loading="lazy"
                   width="420"
                   height="560"
-                />
+                /></button>
                 <figcaption class="tf-gallery-caption">
                   Masaje terapéutico para aliviar tensión muscular en zona cervical
                 </figcaption>
-              </div>
+              </figure>
 
-              <div class="tf-gallery-item">
-                <img
+              <figure class="tf-gallery-item">
+                <button class="tf-gallery-open" type="button" aria-label="Ampliar fotografía"><img
                   src="<?php echo get_template_directory_uri(); ?>/assets/images/thumbs/fortalecimiento-thumb.jpg"
                   data-full="<?php echo get_template_directory_uri(); ?>/assets/images/fortalecimiento.jpg"
                   alt="Fortalecimiento de cuádriceps para rehabilitación de rodilla en Therapy Flex Comas"
                   loading="lazy"
                   width="420"
                   height="237"
-                />
+                /></button>
                 <figcaption class="tf-gallery-caption">
-                  Fortalecimiento en cuadriceps para rehabilitación de rodilla.
+                  Fortalecimiento de cuádriceps para rehabilitación de rodilla.
                 </figcaption>
-              </div>
+              </figure>
 
              
 
             </div>
+            <div class="tf-gallery-actions"><button class="tf-gallery-toggle" type="button" aria-expanded="false" aria-controls="galeria-fotos" hidden>Ver más fotos</button></div>
           </section>
 
           <!-- Lightbox -->
-          <div class="tf-lightbox" id="tfLightbox">
+          <dialog class="tf-lightbox" id="tfLightbox" aria-label="Galería de TherapyFlex">
             <button class="tf-lightbox-close" id="tfLightboxClose" aria-label="Cerrar imagen ampliada">&times;</button>
             <button class="tf-lightbox-prev" id="tfPrev" aria-label="Ver imagen anterior">&#10094;</button>
-            <img src="" alt="Imagen ampliada" id="tfLightboxImage" />
+            <figure class="tf-lightbox-content">
+              <p id="tfLightboxCounter" aria-live="polite" aria-atomic="true"></p>
+              <img alt="" id="tfLightboxImage" />
+              <figcaption id="tfLightboxCaption"></figcaption>
+            </figure>
             <button class="tf-lightbox-next" id="tfNext" aria-label="Ver imagen siguiente">&#10095;</button>
-          </div>
+          </dialog>
 
         </div>
       </div>
