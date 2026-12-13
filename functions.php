@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/inc/service-editorial.php';
 require_once __DIR__ . '/inc/performance.php';
+require_once __DIR__ . '/inc/event-5k.php';
 
 // ===============================
 // EXTRACTO EN PÁGINAS

@@ -45,6 +45,7 @@
           <p>Recopilamos datos personales únicamente cuando tú los proporcionas de forma voluntaria a través de nuestro sitio web, por ejemplo:</p>
           <ul>
             <li><strong>Formulario de contacto / agenda de citas:</strong> nombres, apellidos, número de celular, correo electrónico y el mensaje o motivo de consulta.</li>
+            <li><strong>Campaña 5K Comas:</strong> nombres y apellidos, celular, tipo de participante, zona si decides indicarla y tus autorizaciones para gestionar el beneficio y recibir promociones.</li>
             <li><strong>Suscripción al blog:</strong> correo electrónico.</li>
             <li><strong>WhatsApp:</strong> los datos que compartas al escribirnos por este medio (nombre, número de teléfono y el contenido de la conversación).</li>
             <li><strong>Reseñas públicas en Google:</strong> cuando publicas una reseña sobre Therapy Flex en tu propio perfil de Google, esa información es pública y puede mostrarse en nuestro sitio web y en nuestras herramientas internas de administración, junto con el nombre público y la foto de perfil que tú mismo eliges mostrar en Google.</li>
@@ -56,6 +57,7 @@
           <h2>3. Para qué usamos tus datos</h2>
           <ul>
             <li>Responder a tus consultas y coordinar citas de terapia física.</li>
+            <li>Gestionar tu solicitud de beneficio en la campaña 5K Comas y contactarte para coordinar la atención. Las promociones futuras por WhatsApp se envían únicamente si marcas la autorización opcional del formulario.</li>
             <li>Enviarte información sobre nuestros servicios si te suscribes voluntariamente a nuestro blog.</li>
             <li>Comunicarnos contigo por WhatsApp o correo electrónico cuando tú inicias el contacto.</li>
             <li>Mostrar en nuestro sitio web y en nuestro panel administrativo interno las reseñas públicas que los pacientes dejan en nuestro perfil de Google Business, como muestra de la experiencia de otros pacientes.</li>
