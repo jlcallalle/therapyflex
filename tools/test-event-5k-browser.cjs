@@ -61,25 +61,13 @@ async function main() {
     assert.equal(await evaluate('document.querySelectorAll(".tf5k-brand, .tf5k-footer").length'), 0);
     assert.equal(await evaluate('document.querySelector(".site-navbar").contains(document.querySelector(".tf5k-shell"))'), false);
     assert.equal(await evaluate('Array.from(document.images).every(img => img.naturalWidth > 0)'), true);
-    if (success) {
-      assert.equal(await evaluate('document.querySelector(".tf5k-form")'), null);
-      assert.equal(await evaluate('document.querySelector(".tf5k-success h2").textContent'), '¡Felicidades!');
-      assert.equal(await evaluate('document.querySelector(".tf5k-success-price del").textContent'), 'S/ 50.00');
-      assert.equal(await evaluate('document.querySelector(".tf5k-success-price strong").textContent'), 'S/ 40.00');
-      assert.match(await evaluate('document.querySelector(".tf5k-success-cta").href'), /^https:\/\/wa\.me\/51920830776\?/);
-      assert.equal(await evaluate('document.activeElement.id'), 'tf5k-feedback');
-    } else {
-    assert.equal(await evaluate('document.querySelector("[name=promociones]").checked'), false);
-    assert.equal(await evaluate('document.querySelector("[name=privacidad]").checked'), false);
-    assert.equal(await evaluate('document.querySelector(".tf5k-form").checkValidity()'), false);
-    const valid = await evaluate(`(() => { document.getElementById('tf5k-name').value='María Pérez'; document.getElementById('tf5k-phone').value='+51 999 888 777'; document.querySelector('[name=privacidad]').checked=true; return document.querySelector('.tf5k-form').checkValidity(); })()`);
-    assert.equal(valid, true, 'Browser validation rejects a valid Peruvian phone');
-    assert.equal(await evaluate('document.querySelectorAll("[name=participante]").length'), 2);
-    assert.equal(await evaluate('document.querySelector("[name=participante][value=vale]")'), null);
-    await evaluate(`document.querySelector('[name=participante][value=corredor]').click()`);
-    assert.equal(await evaluate('document.querySelector(".tf5k-submit").textContent'), 'OBTENER MI BENEFICIO');
-    await evaluate(`document.querySelector('[name=participante][value=vecino]').click(); document.querySelector('.tf5k-form').reset();`);
-    }
+    assert.equal(await evaluate('document.querySelector(".tf5k-form")'), null);
+    assert.match(await evaluate('document.getElementById("tf5k-title").textContent'), /Gracias por acompañarnos/);
+    assert.equal(await evaluate('document.getElementById("tf5k-closed-title").textContent'), 'La campaña de registro ha finalizado');
+    assert.equal(await evaluate('document.querySelector(".tf5k-success-price, .tf5k-benefits")'), null);
+    assert.doesNotMatch(await evaluate('document.querySelector("main").textContent'), /20%|GRATUITA|S\/ 40/);
+    assert.match(await evaluate('document.querySelector(".tf5k-success-cta").href'), /^https:\/\/wa\.me\/51920830776\?/);
+    assert.doesNotMatch(await evaluate('new URL(document.querySelector(".tf5k-success-cta").href).searchParams.get("text")'), /20%|gratuita/i);
     for (const [name, width, mobile] of [['desktop', 1100, false], ['mobile', 390, true]]) {
       await tab('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile });
       await evaluate('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))');
@@ -94,16 +82,14 @@ async function main() {
       const metrics = await tab('Page.getLayoutMetrics');
       const size = metrics.cssContentSize;
       const screenshot = await tab('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: size.width, height: size.height, scale: 1 } });
-      fs.writeFileSync(path.join(output, '5k-comas-' + (success ? 'success-' : '') + name + '.png'), Buffer.from(screenshot.data, 'base64'));
+      fs.writeFileSync(path.join(output, '5k-comas-' + (success ? 'closed-legacy-' : 'closed-') + name + '.png'), Buffer.from(screenshot.data, 'base64'));
       if (success) {
         const bounds = await evaluate(`(() => { const r=document.getElementById('registro').getBoundingClientRect(); return {x:r.left+scrollX,y:r.top+scrollY,width:r.width,height:r.height,scale:1}; })()`);
         const card = await tab('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: bounds });
-        fs.writeFileSync(path.join(output, '5k-comas-success-card-' + name + '.png'), Buffer.from(card.data, 'base64'));
+        fs.writeFileSync(path.join(output, '5k-comas-closed-card-' + name + '.png'), Buffer.from(card.data, 'base64'));
       }
     }
-    console.log(success
-      ? 'PASS: desktop/mobile success card, prices, WhatsApp destination, focus and hidden form. No form submitted.'
-      : 'PASS: desktop/mobile layout, images, empty-form rejection, valid-phone acceptance, unchecked consent, optional marketing, two participant options. No form submitted.');
+    console.log('PASS: closed campaign on desktop/mobile, no registration form or offers, WhatsApp contact and shared mobile menu. No form submitted.');
     console.log(output);
   } finally {
     chrome.kill();

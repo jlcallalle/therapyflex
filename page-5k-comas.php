@@ -24,9 +24,33 @@ Me registré en la campaña por el 65.º aniversario de Comas y deseo acceder a 
 
 Quisiera agendar mi cita. ¿Qué horarios tienen disponibles?
 MESSAGE;
+$contact_whatsapp_message = therapyflex_5k_campaign_closed()
+    ? '¡Hola, TherapyFlex! Quisiera consultar sobre la atención y la campaña 5K Comas.'
+    : 'Hola, quiero consultar por el beneficio de la campaña 5K Comas.';
+$contact_whatsapp_url = 'https://wa.me/51920830776?text=' . rawurlencode($contact_whatsapp_message);
 get_header();
 ?>
   <main id="contenido-principal" class="tf5k-page tf5k-shell">
+    <?php if (therapyflex_5k_campaign_closed()) : ?>
+    <section class="tf5k-hero" aria-labelledby="tf5k-title">
+      <span class="tf5k-eyebrow">5K COMAS · CAMPAÑA FINALIZADA</span>
+      <h1 id="tf5k-title">¡Gracias por acompañarnos <span>en la 5K Comas!</span></h1>
+      <p class="tf5k-lead">Gracias a los vecinos, familias y participantes que nos acompañaron. Seguimos cerca de ti en nuestro centro de terapia física en El Álamo, Comas.</p>
+      <figure class="tf5k-photo">
+        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/fortalecimiento.jpg'); ?>" width="1600" height="904" alt="Paciente realizando ejercicios supervisados por una fisioterapeuta en TherapyFlex, Comas" fetchpriority="high">
+        <figcaption><span>THERAPYFLEX · EL ÁLAMO, COMAS</span>Atención profesional para tu bienestar físico</figcaption>
+      </figure>
+    </section>
+    <section class="tf5k-form-card tf5k-success" id="registro" aria-labelledby="tf5k-closed-title">
+      <div<?php if ($status === 'closed') : ?> id="tf5k-feedback" role="status" tabindex="-1"<?php endif; ?>>
+        <svg class="tf5k-success-icon" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="2.5"/><path d="m12 18 4 4 8-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2 id="tf5k-closed-title">La campaña de registro ha finalizado</h2>
+        <p class="tf5k-success-description">Si ya registraste tu beneficio, escríbenos para consultar los detalles y coordinar tu atención.</p>
+        <a class="tf5k-success-cta" href="<?php echo esc_url($contact_whatsapp_url); ?>">Consultar por WhatsApp</a>
+        <p class="tf5k-success-location">Tu centro de terapia física en El Álamo, Comas</p>
+      </div>
+    </section>
+    <?php else : ?>
     <section class="tf5k-hero" aria-labelledby="tf5k-title">
       <span class="tf5k-eyebrow">CELEBRAMOS LOS 65 AÑOS DE COMAS</span>
       <h1 id="tf5k-title">¡Tu centro de terapia física <span>en El Álamo, Comas!</span></h1>
@@ -90,13 +114,14 @@ get_header();
       </form>
       <?php endif; ?>
     </section>
+    <?php endif; ?>
     <section class="tf5k-contact" aria-labelledby="tf5k-contact-title">
       <a class="tf5k-reviews" href="https://share.google/hK2d01ZjnUt1B4orj" target="_blank" rel="noopener noreferrer"><?php if ($rating > 0 && $count > 0) : ?><strong><?php echo esc_html(number_format_i18n($rating, 1)); ?> <span aria-hidden="true">★★★★★</span></strong><span><?php echo esc_html(number_format_i18n($count)); ?> opiniones en Google</span><?php else : ?>Lee nuestras reseñas en Google<?php endif; ?></a>
       <h2 id="tf5k-contact-title">Estamos muy cerca de ti</h2>
       <address>Av. Trapiche, Urb. El Álamo, Mz. E2 Lt. 26<br>Calle 24, Comas · Segundo piso</address>
       <p>A espaldas de la pollería Gios, a media cuadra de la Universidad San Martín de Porres.</p>
       <a class="tf5k-phone" href="tel:+51920830776">920 830 776</a>
-      <a class="tf5k-whatsapp" href="https://wa.me/51920830776?text=Hola%2C%20quiero%20consultar%20por%20el%20beneficio%20de%20la%20campa%C3%B1a%205K%20Comas.">Consultar por WhatsApp <span aria-hidden="true">↗</span></a>
+      <a class="tf5k-whatsapp" href="<?php echo esc_url($contact_whatsapp_url); ?>">Consultar por WhatsApp <span aria-hidden="true">↗</span></a>
     </section>
   </main>
 <?php get_footer(); ?>

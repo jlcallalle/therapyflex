@@ -1,6 +1,12 @@
 <?php
 /** Landing and private campaign registrations for 5K Comas. */
 defined('ABSPATH') || exit;
+require_once __DIR__ . '/event-5k-export.php';
+
+/** Keep the public landing and the submission endpoint in the same campaign state. */
+function therapyflex_5k_campaign_closed() {
+    return true;
+}
 
 function therapyflex_5k_participants() {
     return array(
@@ -76,6 +82,9 @@ function therapyflex_5k_validate($input) {
 
 /** Store separately from appointments; a campaign request does not confirm a booking. */
 function therapyflex_5k_save($input) {
+    if (therapyflex_5k_campaign_closed()) {
+        return new WP_Error('closed', 'La campaña de registro 5K Comas ha finalizado. Puedes contactarnos por WhatsApp para consultar sobre tu atención.');
+    }
     if (!wp_verify_nonce(therapyflex_5k_field($input, 'tf5k_nonce'), 'tf5k_register')) {
         return new WP_Error('expired', 'La sesión del formulario venció. Recarga la página e inténtalo otra vez.');
     }
@@ -137,10 +146,11 @@ function therapyflex_5k_detail($post) {
 }
 
 add_filter('manage_tf_5k_registro_posts_columns', function ($columns) {
-    return array('cb' => $columns['cb'], 'title' => 'Participante', 'tf5k_phone' => 'Celular', 'tf5k_type' => 'Campaña', 'tf5k_marketing' => 'Promociones', 'date' => 'Fecha');
+    return array('cb' => $columns['cb'], 'title' => 'Participante', 'tf5k_phone' => 'Celular', 'tf5k_zone' => 'Zona', 'tf5k_type' => 'Campaña', 'tf5k_marketing' => 'Promociones', 'date' => 'Fecha');
 });
 add_action('manage_tf_5k_registro_posts_custom_column', function ($column, $post_id) {
     if ($column === 'tf5k_phone') echo esc_html(get_post_meta($post_id, 'celular', true));
+    if ($column === 'tf5k_zone') echo esc_html(get_post_meta($post_id, 'zona', true) ?: '—');
     if ($column === 'tf5k_type') echo esc_html(therapyflex_5k_participants()[get_post_meta($post_id, 'participante', true)] ?? '');
     if ($column === 'tf5k_marketing') echo get_post_meta($post_id, 'promociones', true) === '1' ? 'Sí' : 'No';
 }, 10, 2);

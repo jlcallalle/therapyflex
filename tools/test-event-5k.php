@@ -27,30 +27,16 @@ function check($condition, $message) { if (!$condition) throw new RuntimeExcepti
 $valid = array('tf5k_nonce' => 'test-nonce', 'nombre' => 'María Pérez', 'celular' => '+51 999 888 777', 'participante' => 'vecino', 'zona' => 'Comas', 'privacidad' => '1');
 $test_transients = array();
 $test_posts = array();
-check(therapyflex_5k_save($valid) === 1, 'Valid registration failed');
-$stored = $test_posts[0];
-check($stored['post_status'] === 'private' && $stored['post_type'] === 'tf_5k_registro', 'Registration must be private');
-check($stored['meta_input']['celular'] === '999888777', 'Phone normalization failed');
-check($stored['meta_input']['promociones'] === '0', 'Marketing must be opt-in');
-check($stored['meta_input']['privacidad'] === '1' && !empty($stored['meta_input']['consentimiento_fecha']), 'Consent evidence missing');
-check(therapyflex_5k_save($valid)->get_error_code() === 'recent', 'Duplicate submission not throttled');
-foreach (array('tf5k_nonce' => '', 'nombre' => array('injected'), 'celular' => '123', 'participante' => 'forged', 'zona' => 'forged', 'privacidad' => '', 'website' => 'spam') as $field => $value) {
-    $bad = $valid; $bad[$field] = $value;
-    check(is_wp_error(therapyflex_5k_save($bad)), 'Invalid field accepted: ' . $field);
+check(therapyflex_5k_campaign_closed(), 'Campaign must be closed');
+$test_posts[] = array('post_type' => 'tf_5k_registro', 'post_status' => 'private', 'post_title' => 'Registro anterior');
+$before = $test_posts;
+foreach (array($valid, array(), array('tf5k_nonce' => 'old-nonce')) as $request) {
+    $result = therapyflex_5k_save($request);
+    check(is_wp_error($result) && $result->get_error_code() === 'closed', 'Closed campaign accepted a submission');
 }
-check(count($test_posts) === 1, 'Invalid request persisted');
-$removed = $valid; $removed['participante'] = 'vale';
-check(is_wp_error(therapyflex_5k_save($removed)), 'Removed participant option accepted');
-$second = $valid; $second['celular'] = '988777666'; $second['participante'] = 'corredor'; $second['promociones'] = '1'; $second['nombre'] = "Ana O\\'Connor <b>Pérez</b>"; $second['zona'] = '';
-check(therapyflex_5k_save($second) === 2, 'Runner registration failed');
-check($test_posts[1]['meta_input']['promociones'] === '1', 'Marketing selection not stored');
-check($test_posts[1]['meta_input']['nombre'] === "Ana O'Connor Pérez", 'Name sanitization/escaping failed');
-$third = $valid; $third['celular'] = '977666555'; $third['participante'] = 'corredor';
-$test_fail_insert = true;
-check(therapyflex_5k_save($third)->get_error_code() === 'error', 'Storage failure reported as success');
-$test_fail_insert = false;
-check(therapyflex_5k_save($third) === 3, 'Failed insert must allow retry');
-
+check($test_posts === $before, 'Existing registrations changed during closure');
+check(has_action('admin_post_therapyflex_5k_excel', 'therapyflex_5k_download_excel') !== false, 'Excel export is no longer available');
+check(has_action('init', 'therapyflex_5k_register') !== false, 'Admin registration archive is no longer available');
 if (($argv[1] ?? '') === '--preview') {
     function language_attributes() { echo 'lang="es"'; }
     function body_class($class) { echo 'class="' . esc_attr($class) . '"'; }
@@ -83,4 +69,4 @@ if (($argv[1] ?? '') === '--preview') {
     require dirname(__DIR__) . '/page-5k-comas.php';
     file_put_contents($argv[2], ob_get_clean());
 }
-echo "PASS: validation, nonce, consent, phone normalization, private storage, opt-in, duplicate protection, sanitization and storage failure.\n";
+echo "PASS: campaign closed, valid/stale submissions rejected, existing registrations preserved, admin archive and Excel export retained.\n";
