@@ -4087,6 +4087,44 @@ textarea:focus-visible {
   color: #b6f0d4;
 }
 
+/* Reserve space for the overlaid header and let long hero copy set its height. */
+@media (max-width: 1199.98px) {
+  .home-hero {
+    padding: 144px 0 104px;
+  }
+
+  .home-hero,
+  .home-hero > .container > .row {
+    height: auto;
+    min-height: 0;
+  }
+
+  .home-hero .col-md-9 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.2;
+  }
+
+  .home-hero .texto-banner {
+    max-width: 720px;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  .home-hero .box-btn-slider .btn {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .home-hero__trust {
+    display: none;
+  }
+}
+
 @media (max-width: 767.98px) {
   .home-hero {
     background-image: url("../images/hero_bg_3-mobile.webp");
